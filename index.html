@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JIAfSTBbtMBkQBeH6kAX5bZnWf4gcmYlzK7+jBSx1UI='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wAxOAynswgwr5XUIGkN6yP3AqNgAN3w0BXJLr4pPmkg='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://pylzsdkfoschzwejbqtp.supabase.co; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Личный календарь с напоминаниями, сроками подготовки и поиском свободного времени.">
     <meta name="theme-color" content="#087b66">
@@ -2207,6 +2207,79 @@ hr {
   text-align: left;
   font-size: 13px;
 }
+
+.week .event .eventtitle{max-width:calc(100% - 7px)}
+.week .event .fill-grip{position:absolute;right:0;top:50%;transform:translateY(-50%);width:18px;height:24px;display:grid;place-items:center;cursor:ew-resize;touch-action:none;z-index:3}
+.fill-grip:after{content:'';display:block;width:8px;height:8px;background:var(--accent);box-shadow:0 0 0 1.5px white;border-radius:2px;transition:transform .12s}
+.fill-grip:hover:after,.event:focus-visible .fill-grip:after{transform:scale(1.3)}
+.fillghost{display:flex;flex-direction:column;gap:4px;padding-top:5px}
+.fillghost b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.fillghost small{font-size:12px}
+.fillghost.clash,.fill-strip .clash{background:#fff1d8;color:#8e5013;border-color:#cf8b27}
+.fillghost.skip,.fill-strip .skip{color:var(--sub);background:#eff2f4;border-color:#aab7bf}
+#fillTip{position:fixed;z-index:33;min-width:184px;text-align:center;padding:8px 10px;border-radius:9px;background:#1a3534;color:white;font-size:13px;font-weight:540;pointer-events:none;box-shadow:0 3px 12px #13292722}
+.dragging.spreading,.dragging.spreading .event{cursor:ew-resize}
+.fill-summary{background:var(--tint);display:flex;flex-direction:column;color:var(--fg);gap:4px;border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;overflow-wrap:anywhere}
+.fill-summary span,.fill-count{font-size:13px}
+.quickrange,.fill-strip,.authlinks,.auth-switch,.maplinks,.local-info{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.quickrange button{font-size:13px;padding:0 9px;height:33px;flex:auto}
+.quickrange .picked{color:var(--teal);background:var(--light);border-color:#95d3c3}
+.fill-strip{gap:4px;margin-bottom:12px}
+.fill-strip span{display:grid;place-items:center;gap:4px;flex:1;min-width:32px;font-size:11px;background:var(--light);color:var(--teal);padding:7px 4px;border-radius:7px}
+.fill-strip b{font-size:14px}
+.fill-strip .origin{background:var(--teal);color:white}
+.fillDialog p.hint{margin:0}
+.fillDialog footer{margin-top:0}
+.fillDialog .primary:disabled,.authDialog .primary:disabled{opacity:.55;cursor:default}
+.infoline>span{min-width:0;overflow-wrap:anywhere}
+.maplinks{margin-top:6px;gap:5px 14px}
+.maplinks a{color:var(--teal);text-decoration:none;font-size:13px;font-weight:560;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.maplinks a:hover{text-decoration:underline}
+.maplinks a svg{color:inherit;flex:none}
+#mapPreview:not(:empty){margin-top:-11px}
+.repeat-action{margin:12px 0 0;gap:7px;display:inline-flex;align-items:center;color:var(--teal);font-size:14px;font-weight:550}
+.repeat-action:hover{text-decoration:underline}
+.authDialog{width:min(418px,calc(100vw - 24px))}
+.auth-switch{background:#f0f4f3;padding:4px;border-radius:10px;gap:3px}
+.auth-switch button{height:34px;flex:1;color:var(--sub);font-weight:550;font-size:14px;border-radius:7px}
+.auth-switch .selected{background:white;color:var(--teal);box-shadow:0 1px 5px #153d3520}
+.auth-note{margin:15px 0 18px;font-size:14px;line-height:1.55}
+.authDialog form .primary{height:43px;width:100%;margin-top:2px}
+.authDialog .saveerror:not(:empty){padding:11px;background:#fff2ef;border-radius:8px;line-height:1.45}
+.local-info,.authcheck{display:flex;flex-wrap:nowrap;align-items:flex-start;color:var(--sub);font-size:12px;line-height:1.55;gap:8px}
+.local-info{margin:16px 0 0}
+.local-info svg{flex:none;color:var(--teal)}
+.authcheck{font-size:13px;cursor:pointer}
+.authcheck input{padding:0;width:17px;height:17px;flex:none;accent-color:var(--teal);margin:2px 0 0}
+.authskip{margin:12px auto 0;display:flex}
+.authlinks{margin:-6px 0 20px}
+.authlinks button{flex:1}
+.profile>div{min-width:0;overflow-wrap:anywhere}
+.profile .avatar{flex:none}
+#bar .loginbtn{height:35px;font-size:13px;padding:0 12px}
+#side .mobile-account{display:none}
+@media(max-width:1110px){#bar .loginbtn{padding:0 8px}#bar .loginbtn svg{display:none}}
+@media(max-width:850px){#bar .loginbtn{display:none}#side .mobile-account{display:flex;width:100%;margin:12px 0 20px}}
+@media(pointer:coarse){.week .event .fill-grip{width:24px;height:32px}.fill-grip:after{width:9px;height:9px}}
+@media(max-width:420px){.quickrange button{padding:0 6px;font-size:12px}.quickrange{gap:4px}}
+
+@media(min-width:851px) and (max-width:1230px){
+  #bar .gear{display:flex}
+  #bar .topleft,#bar .topright{gap:5px}
+  #bar .actions{gap:2px}
+  #bar .seg button{padding:0 9px}
+  #bar .loginbtn{padding:0 9px}
+  #bar .loginbtn svg{display:none}
+}
+@media(min-width:851px) and (max-width:935px),(min-width:1051px) and (max-width:1150px){
+  #bar .loginbtn{font-size:0;width:34px;padding:0;gap:0}
+  #bar .loginbtn svg{display:block}
+  #bar .monthtitle{font-size:19px}
+  #bar .today{padding:0 9px}
+  #bar .actions .icon{width:31px}
+  #bar .seg button{padding:0 7px}
+}
+
 </style>
     
     
@@ -2474,7 +2547,7 @@ function gaps(
   }
   return out
 }
-function initial(today) {
+function initial() {
   const categories = [
     { id: 'study', name: 'Учёба', color: 'blue' },
     { id: 'project', name: 'Проекты', color: 'violet' },
@@ -2482,141 +2555,6 @@ function initial(today) {
     { id: 'sport', name: 'Спорт', color: 'orange' },
   ]
   const data = { next: 1, def: 15, categories, events: [] }
-  const week = monday(today)
-  function ev(
-    d,
-    time,
-    duration,
-    cat,
-    title,
-    place,
-    priority = 'medium',
-    tasks = [],
-    note = '',
-    reminder = 15,
-  ) {
-    const date = typeof d === 'number' ? add(week, d) : d
-    data.events.push({
-      id: data.next++,
-      title,
-      date,
-      time,
-      duration,
-      cat,
-      place,
-      priority,
-      tasks: [],
-      status: 'planned',
-      note,
-      reminder,
-      demo: true,
-    })
-    data.events.at(-1).tasks = tasks.map(([title, time, done = false, offset = 0]) => ({
-      id: data.next++,
-      date: add(date, offset),
-      time,
-      title,
-      priority,
-      done,
-    }))
-  }
-  ev(
-    '2026-11-25',
-    '10:00',
-    120,
-    'study',
-    'Защита курсового проекта по ТРПО',
-    'Ауд. 312',
-    'high',
-    [
-      ['Проверка поиска и фильтрации', '09:30'],
-      ['Проверка диаграммы и схемы БД', '10:00', true],
-    ],
-    'Показать работу календаря и объяснить связь событий с этапами.',
-    30,
-  )
-  ev('2026-11-26', '14:00', 60, 'project', 'Планёрка по разработке веб-модуля', 'Онлайн', 'medium', [
-    ['Подготовка отчёта', '13:30'],
-  ])
-  ev('2026-11-26', '19:00', 90, 'sport', 'Тренировка', 'Спортзал', 'low')
-  // Сохранены номера трёх исходных событий из задания.
-  data.events[0].tasks[0].id = 4
-  data.events[0].tasks[1].id = 5
-  data.events[1].id = 2
-  data.events[1].tasks[0].id = 6
-  data.events[2].id = 3
-  ev(0, '09:00', 90, 'study', 'Английский', 'Ауд. 214')
-  ev(0, '11:00', 120, 'project', 'Дизайн приложения', 'Figma', 'high', [
-    ['Собрать референсы', '10:00', true],
-    ['Настроить сетку', '10:45', true],
-    ['Выбрать шрифт', '11:00', true],
-  ])
-  ev(0, '14:00', 60, 'personal', 'Обед с Димой', 'Кофейня «Зерно»', 'low')
-  ev(0, '16:30', 90, 'sport', 'Бассейн', 'Олимп')
-  ev(1, '08:30', 60, 'sport', 'Пробежка', 'Парк Горького', 'low')
-  ev(1, '10:00', 120, 'study', 'Базы данных', 'Ауд. 312', 'high', [
-    ['Составить схему БД', '09:00', true],
-    ['Проверить связи', '09:30'],
-  ])
-  ev(
-    1,
-    '13:00',
-    90,
-    'project',
-    'Встреча команды',
-    'Google Meet',
-    'medium',
-    [],
-    'Обсудить прототип и распределить задачи на неделю.',
-  )
-  ev(1, '15:30', 120, 'study', 'Практика по ТРПО', 'Ауд. 408', 'high', [
-    ['Проверить тесты', '14:15', true],
-    ['Собрать отчёт', '15:00'],
-    ['Загрузить проект', '15:20'],
-  ])
-  ev(1, '20:30', 60, 'personal', 'Забрать заказ', 'Пункт выдачи', 'low')
-  ev(2, '09:30', 90, 'project', 'Ревью кода', 'Онлайн')
-  ev(2, '12:00', 60, 'personal', 'Стоматолог', 'Клиника', 'high')
-  ev(2, '14:00', 120, 'study', 'Курсовой проект', 'Библиотека', 'high', [
-    ['Обновить схему', '11:30', true],
-    ['Собрать макет', '12:00'],
-    ['Сверить список требований', '13:30'],
-  ])
-  ev(2, '17:00', 90, 'sport', 'Тренажёрный зал', 'Спортзал')
-  ev(3, '08:30', 120, 'study', 'Основы Python', 'Ауд. 305')
-  ev(3, '11:30', 60, 'personal', 'Кофе с Аней', 'Кофейня', 'low')
-  ev(3, '13:30', 120, 'project', 'Работа над сайтом', 'Дома', 'medium', [
-    ['Сверстать форму', '11:00'],
-    ['Проверить на телефоне', '13:00'],
-  ])
-  ev(3, '16:30', 60, 'study', 'Консультация', 'Ауд. 312')
-  ev(4, '09:00', 90, 'project', 'Планёрка', 'Google Meet')
-  ev(
-    4,
-    '11:00',
-    120,
-    'study',
-    'Защита проекта',
-    'Ауд. 312',
-    'high',
-    [
-      ['Проверить поиск', '10:00', true],
-      ['Сверить схему БД', '10:15', true],
-      ['Подготовить демо', '10:30'],
-    ],
-    'Показать календарь, поиск по приоритету и перенос сроков.',
-    30,
-  )
-  ev(4, '14:30', 90, 'sport', 'Теннис', 'Корт № 2')
-  ev(4, '18:00', 120, 'personal', 'Кино с друзьями', 'Кинотеатр «Мир»', 'low')
-  ev(5, '10:00', 90, 'sport', 'Велопрогулка', 'Набережная', 'low')
-  ev(5, '13:00', 120, 'personal', 'Встреча с друзьями', 'Верхний город', 'low')
-  ev(5, '17:00', 90, 'project', 'Портфолио', 'Дома')
-  ev(6, '11:00', 90, 'personal', 'Семейный завтрак', 'Дома', 'low')
-  ev(6, '15:00', 90, 'personal', 'Прогулка', 'Ботсад', 'low')
-  ev(6, '18:00', 60, 'project', 'Планы на неделю', 'Дома')
-  ev(7, '10:00', 90, 'study', 'Семинар', 'Ауд. 205')
-  ev(9, '13:00', 60, 'project', 'Обсуждение макета', 'Онлайн')
   return data
 }
 
@@ -2802,7 +2740,7 @@ function sidebar() {
   ${miniCal()}
   <section class="cats"><div class="secttitle">Категории ${ib('catnew', 'Plus', 'Добавить категорию', 18)}</div>
   ${data.categories.map((c) => `<div class="catrow tone-${c.color}">${btn('togglecat:' + c.id, `<i class="catbox">${ic('Check', 13)}</i>${esc(c.name)}`, hidden.includes(c.id) ? 'off' : '', 'Показать или скрыть «' + c.name + '»')}${ib('catedit:' + c.id, 'Ellipsis', 'Настроить категорию', 17)}</div>`).join('')}
-  </section></div><div class="scenery" aria-hidden="true">${landscape()}</div>`
+  </section>${btn(account?'settings':'signin',ic('UserRound',17)+(account?'Мой профиль':'Вход и регистрация'),'outline mobile-account')}</div><div class="scenery" aria-hidden="true">${landscape()}</div>`
 }
 function topbar() {
   const isCal = section === 'cal'
@@ -2823,7 +2761,7 @@ function topbar() {
       : ''
   }
   ${freeButton()}<div class="actions">${ib('search', 'Search', 'Поиск по названию (/)', 20)}${ib('filter', 'SlidersHorizontal', 'Фильтры', 19, priority || hidden.length ? 'filtered' : '')}${ib('settings', 'Settings', 'Настройки', 20, 'gear')}</div>
-  ${btn('profile', 'TF', 'avatar', 'Мой календарь')}</div>`
+  ${account?btn('profile', initials(), 'avatar','Профиль · '+account.name):btn('signin',ic('UserRound',16)+'Войти','outline loginbtn','Войти или зарегистрироваться')}</div>`
 }
 function render(reset = false) {
   const old = $('.scroll', page)?.scrollTop
@@ -2905,7 +2843,8 @@ function eventHtml({ e, lane, group }, base) {
       : `<span class="eventsub">${ic('MapPin', 13)}<span>${esc(e.place)}</span></span>`
   return `<button type="button" class="event ${theme(e)} ${e.status} ${height < 45 ? 'tiny' : ''} ${height < 83 ? 'compact' : ''} ${height > 110 ? 'tall' : ''}" data-id="${e.id}" data-act="event:${e.id}" title="${esc(label)}" aria-label="${esc(label)}" style="top:${(y * row) / 60 + 2.5}px;height:${height}px;left:calc(${w * lane}% + 3px);width:calc(${w}% - 6px)">
   <span class="eventtitle">${esc(e.title)}</span><span class="eventtime">${span(e)} ${badge}</span>${sub}
-  ${end(e) <= base + 1440 ? '<span class="resize"></span>' : ''}</button>`
+  ${end(e) <= base + 1440 ? '<span class="resize" title="Изменить длительность"></span>' : ''}
+  ${view==='week'&&start(e)>=base?'<span class="fill-grip" title="Потяните влево или вправо, чтобы повторить по дням" data-act="spread:'+e.id+'"></span>':''}</button>`
 }
 function timeline(previous) {
   const week = view === 'week',
@@ -2998,17 +2937,389 @@ function landscape() {
   <g fill="none" stroke="#698880" stroke-width="1.55" stroke-linecap="round"><path d="M46 35q5-1 8 3 2-5 8-6M70 24q4 0 6 3 3-4 7-4M83 40q3-1 5 2 2-3 5-3"/></g></svg>`)
 }
 
-const storagePrefix='timeflow:'+new URL('.', location.href).pathname+':'
-const req=async payload=>{
-  const key=storagePrefix+'calendar.v1'
-  const previous=JSON.parse(localStorage.getItem(key)||'{"version":0,"data":null}')
-  if(!payload)return previous
-  if(payload.version!==previous.version)throw Error('Расписание изменилось в другой вкладке. Обновите страницу.')
-  const record={version:previous.version+1,data:payload.data}
-  const serialized=JSON.stringify(record)
-  if (new TextEncoder().encode(serialized).length>1750000) throw Error('Календарь переполнен. Скачайте копию и удалите несколько старых записей.')
-  try {localStorage.setItem(key,serialized)} catch {throw Error('Не удалось сохранить данные. Проверьте свободное место и разрешения браузера.')}
+
+const storagePrefix='timeflow:'+new URL('.',location.href).pathname+':'
+const guestKey=storagePrefix+'calendar.v1'
+const sessionKey=storagePrefix+'session.v1'
+const server='https://pylzsdkfoschzwejbqtp.supabase.co'
+const publishable='sb_publishable_qry2PjO3--nFCYK8mxFTqw_BvGtwWzF'
+const codec=new TextEncoder()
+let account=null,authBusy=false,syncing=false,refreshPromise
+const pref=key=>account ? storagePrefix+account.id+'.'+key : storagePrefix+key
+const initials=()=>account?esc(Array.from(account.name).slice(0,2).join('').toUpperCase()):'TF'
+function stale(){return Error('Календарь изменился в другой вкладке или на другом устройстве. Обновите страницу.')}
+function cleanedCalendar(model) {
+  if(!model.events.some(e=>e.demo===true)) return model
+  const kept=model.events.filter(e=>e.demo!==true)
+  const steps=new Set(kept.flatMap(e=>e.tasks.map(t=>t.id)))
+  for(const entry of kept) if(entry.prep && !steps.has(entry.prep)) delete entry.prep
+  return {...model,events:kept}
+}
+function saveLocal(key,record){
+  try{localStorage.setItem(key,JSON.stringify(record))}
+  catch{throw Error('Не удалось записать данные. Проверьте свободное место и разрешения браузера.')}
+}
+function guestRequest(payload) {
+  const raw=localStorage.getItem(guestKey)
+  const old=raw?JSON.parse(raw):{version:0,data:null}
+  if(!payload)return old
+  if(payload.version!==old.version)throw stale()
+  const record={version:old.version+1,data:payload.data}
+  saveLocal(guestKey,record)
   return record
+}
+async function request(path,method='GET',body,bearer,extra={}){
+  const headers={apikey:publishable,...extra}
+  if(body)headers['Content-Type']='application/json'
+  if(bearer)headers.Authorization='Bearer '+bearer
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),25000)
+  try {
+    const res=await fetch(server+path,{method,headers,cache:'no-store',credentials:'omit',
+      redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,
+      body:body?JSON.stringify(body):undefined})
+    const json=await res.json().catch(()=>null)
+    return {ok:res.ok,status:res.status,json}
+  } catch{throw Error('Сервер недоступен. Проверьте подключение и повторите попытку.')}
+  finally{clearTimeout(timer)}
+}
+async function aliasFor(name) {
+  const digest=await crypto.subtle.digest('SHA-256',codec.encode('timeflow/v1/'+name.toLowerCase()))
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('').slice(0,48)+'@profiles.timeflow.invalid'
+}
+async function registerAccount(name,password){
+  const res=await request('/functions/v1/timeflow-register','POST',{username:name,password})
+  if(res.ok&&res.json?.code==='created')return
+  const errors={taken:'Этот логин занят. Выберите другой или войдите.',limited:'Слишком много регистраций. Попробуйте позже.',weak:'Выберите более сложный пароль.',input:'Проверьте логин и пароль.'}
+  throw Error(errors[res.json?.code]||'Не удалось создать аккаунт. Попробуйте ещё раз.')
+}
+function sessionFrom(json) {
+  if(!json?.user?.id || !json.access_token || !json.refresh_token)throw Error('Не удалось начать сеанс.')
+  const name=json.user.app_metadata?.tf_name
+  return {id:json.user.id,name:typeof name==='string'?name:'Мой профиль',access:json.access_token,refresh:json.refresh_token,
+    expires:Date.now()+1000*(Number(json.expires_in)||3600)}
+}
+function storedSession(){
+  const raw=localStorage.getItem(sessionKey)
+  return raw?JSON.parse(raw):null
+}
+async function tokenFor(who,force=false) {
+  const renew=async()=>{
+    const current=storedSession()
+    if(!current||current.id!==who.id)throw Error('Сеанс завершён. Войдите снова.')
+    if(!force && current.expires>Date.now()+60000)return current.access
+    const res=await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:current.refresh})
+    const latest=storedSession()
+    if(latest?.id!==who.id)throw stale()
+    if(latest.refresh!==current.refresh)return latest.access
+    if(!res.ok){
+      if(res.status===400||res.status===401){
+        localStorage.removeItem(sessionKey)
+        throw Error('Сеанс завершён. Войдите снова.')
+      }
+      throw Error('Не удалось продлить сеанс. Попробуйте позже.')
+    }
+    const next=sessionFrom(res.json)
+    if(next.id!==who.id)throw stale()
+    saveLocal(sessionKey,next)
+    return next.access
+  }
+  if(navigator.locks?.request)return navigator.locks.request(sessionKey,renew)
+  if(!refreshPromise)refreshPromise=renew().finally(()=>{refreshPromise=null})
+  return refreshPromise
+}
+async function remoteRequest(who,payload,afterVersion) {
+  const create=payload?.version===0
+  let query='?select=version,data'
+  if(!create)query+='&user_id=eq.'+encodeURIComponent(who.id)
+  if(payload&&!create)query+='&version=eq.'+payload.version
+  if(afterVersion!==undefined)query+='&version=gt.'+afterVersion
+  const body=payload?{version:payload.version+1,data:payload.data,...(create?{user_id:who.id}:{})}:null
+  const call=async(force)=>request('/rest/v1/timeflow_calendars'+query,!payload?'GET':create?'POST':'PATCH',
+    body,await tokenFor(who,force),payload?{Prefer:'return=representation'}:{})
+  let res=await call(false)
+  if(res.status===401)res=await call(true)
+  if(res.status===409)throw stale()
+  if(!res.ok||!Array.isArray(res.json))throw Error('Не удалось синхронизировать календарь. Повторите попытку.')
+  const [record]=res.json
+  if(!record && payload)throw stale()
+  if(record && (!Number.isSafeInteger(record.version)||validate(record.data)))throw Error('Данные календаря не удалось прочитать.')
+  return record
+}
+async function req(payload){
+  if(payload && codec.encode(JSON.stringify(payload)).length>1750000) throw Error('Календарь переполнен. Скачайте копию и удалите несколько старых записей.')
+  return account?remoteRequest(account,payload):guestRequest(payload)
+}
+async function calendarFor(who,seed) {
+  let record=await remoteRequest(who)
+  if(!record){
+    try {record=await remoteRequest(who,{version:0,data:seed||initial()})}
+    catch(e){record=await remoteRequest(who);if(!record)throw e}
+  }
+  return record
+}
+async function initCalendars(){
+  let guest=guestRequest()
+  if(!guest.data) guest=guestRequest({version:0,data:initial()})
+  else {
+    if(validate(guest.data))throw Error('Не удалось прочитать гостевой календарь')
+    const cleaned=cleanedCalendar(guest.data)
+    if(guest.data!==cleaned)guest=guestRequest({version:guest.version,data:cleaned})
+  }
+  const session=storedSession()
+  if(!session)return guest
+  const who={id:session.id,name:session.name}
+  try {
+    const record=await calendarFor(who)
+    account=who
+    return record
+  }catch(e){
+    setTimeout(()=>toast(storedSession()?'Облако недоступно. Открыт гостевой календарь.':'Сеанс истёк. Открыт гостевой календарь.',storedSession()?'reload':'signin',storedSession()?'Повторить':'Войти',12000),100)
+    return guest
+  }
+}
+async function syncCalendar(manual=false){
+  if(!account||syncing||busy||drag||authBusy||(!manual&&(modal.open||document.hidden)))return
+  const who=account,old=version
+  syncing=true
+  try {
+    const record=await remoteRequest(who,null,old)
+    if(who!==account || busy || drag || version!==old || (modal.open&&!manual))return
+    if(record){
+      data=record.data
+      version=record.version
+      undo=null
+      render()
+      if(manual)settings()
+      toast('Календарь обновлён')
+    }else if(manual)toast('Все изменения сохранены')
+  }catch(e){
+    if(!storedSession()&&account===who&&!busy){accountView(null,guestRequest());toast('Сеанс завершён','signin','Войти')}
+    else if(manual)messageError(e.message)
+  }finally{syncing=false}
+}
+function connectCalendar(){
+  window.addEventListener('focus',()=>syncCalendar())
+  document.addEventListener('visibilitychange',()=>syncCalendar())
+  window.addEventListener('storage',ev=>{
+    if((ev.key===sessionKey||ev.key===null)&&account&&storedSession()?.id!==account.id)location.reload()
+  })
+  setInterval(()=>syncCalendar(),45000)
+}
+function accountView(user,record) {
+  account=user
+  closeModal()
+  closePop()
+  if(drag)finishDrag(false)
+  undo=null
+  draft=null
+  searchTask=null
+  editorBack=''
+  focusBack=null
+  clearTimeout(undoTimer)
+  $('#flash').hidden=true
+  $('#flash').replaceChildren()
+  data=record.data
+  version=record.version
+  q=state=priority=listDay=''
+  hidden=[]
+  section='cal'
+  jump(today())
+  layout.classList.remove('open')
+  render(true)
+  toast(user?'Вы вошли · '+user.name:'Открыт гостевой календарь')
+}
+async function signOut(){
+  if(authBusy||busy)return
+  authBusy=true
+  try{
+    const session=storedSession()
+    localStorage.removeItem(sessionKey)
+    accountView(null,guestRequest())
+    if(session)void request('/auth/v1/logout?scope=local','POST',null,session.access).catch(()=>{})
+  }finally{authBusy=false}
+}
+
+function userActions(){
+  return account?'<div class="authlinks">'+btn('sync',ic('RefreshCw',15)+'Обновить','secondary')+btn('signout','Выйти','outline')+'</div>':
+    '<div class="authlinks">'+btn('signin','Войти','outline')+btn('register','Регистрация','secondary')+'</div>'
+}
+function authScreen(register=false,login=''){
+  if(account||busy||authBusy)return
+  layout.classList.remove('open')
+  const existing=data.events.length
+  dialog(register?'Регистрация':'Вход в TimeFlow',
+    `<div class="auth-switch">${btn('signin','Вход',register?'':'selected')}${btn('register','Регистрация',register?'selected':'')}</div>
+    <p class="hint auth-note">${register?'Выберите логин и пароль. Ваш календарь будет доступен на телефоне и компьютере.':'Войдите, чтобы открыть свой календарь на этом устройстве.'}</p>
+    <form id="authForm" autocomplete="on" novalidate>
+    ${field('Логин',input('username',login,'text','required minlength="3" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Например, alex"'))}
+    ${field('Пароль',input('secret','','password','required maxlength="256" autocomplete="'+(register?'new-password':'current-password')+'" placeholder="'+(register?'Не менее 8 символов':'Введите пароль')+'"'))}
+    ${register?field('Повторите пароль',input('again','','password','required maxlength="256" autocomplete="new-password"')):''}
+    ${register&&existing?`<label class="authcheck"><input type="checkbox" id="includeGuest">Скопировать гостевые записи (${existing}). Исходные записи останутся в гостевом календаре.</label>`:''}
+    <button class="primary" type="submit">${register?'Создать аккаунт':'Войти'}</button>
+    </form>
+    <div class="local-info">${ic('Database',17)}<span>${register?'Сохраните логин и пароль. Восстановление по почте недоступно.':'Гостевые записи останутся в этом браузере отдельно от аккаунта.'}</span></div>
+    ${btn('close','Продолжить без входа','textbutton authskip')}`,{class:'authDialog',focus:login?'#secret':'#username'})
+  const f=$('#authForm')
+  f.onsubmit=async ev=>{
+    ev.preventDefault()
+    if(busy||authBusy)return
+    clearErrors()
+    const name=$('#username').value.trim().normalize('NFKC')
+    const password=$('#secret').value
+    if(!/^[\p{L}\p{N}_.-]{3,32}$/u.test(name))return errorField('username','От 3 до 32 символов. Подойдут буквы, цифры, точка, дефис и подчёркивание.')
+    if(!password || (register && (password.length<8 || !password.trim())))return errorField('secret',register?'Введите не менее 8 символов':'Введите пароль')
+    if(register && password!==$('#again').value)return errorField('again','Пароли не совпадают')
+    if(codec.encode(password).length>72)return errorField('secret','Введите более короткий пароль, до 72 байт.')
+    const include=$('#includeGuest')?.checked
+    const action=$('button[type=submit]',f),label=action.textContent
+    authBusy=true
+    action.disabled=true
+    action.textContent=register?'Создаём календарь…':'Открываем календарь…'
+    try {
+      if(register)await registerAccount(name,password)
+      const res=await request('/auth/v1/token?grant_type=password','POST',{email:await aliasFor(name),password})
+      if(!res.ok){
+        if(register)throw Error('Аккаунт создан. Перейдите на вкладку «Вход» и войдите в календарь.')
+        if(res.status===429)throw Error('Слишком много попыток. Попробуйте позже.')
+        if(res.status===400)throw Error('Неверный логин или пароль.')
+        throw Error('Не удалось войти. Проверьте подключение к интернету.')
+      }
+      const session=sessionFrom(res.json)
+      const who={id:session.id,name:session.name}
+      saveLocal(sessionKey,session)
+      const record=await calendarFor(who,register&&include?structuredClone(data):null)
+      if(storedSession()?.id!==who.id)throw stale()
+      accountView(who,record)
+    } catch (e) {
+      if(f.isConnected)messageError(e.message)
+    } finally {action.disabled=false;action.textContent=label;authBusy=false}
+  }
+}
+
+function fillDays(e, target) {
+  if(!validDay(target))return []
+  const count = (stamp(target) - stamp(e.date)) / 1440
+  if (!Number.isInteger(count) || count === 0 || Math.abs(count)>365) return []
+  return range(Math.abs(count)).map(i => add(e.date, Math.sign(count)*(i+1)))
+}
+function reservations(e, target, events) {
+  const plan = { fresh: [], duplicates: [], busy: [] }
+  for(const d of fillDays(e, target)){
+    const copy = {...e,date:d}
+    if (events.some(o => o.id !== e.id && ((o.date===d && o.time===e.time && o.title===e.title && o.place===e.place && o.duration===e.duration) || (e.series && e.series===o.series && o.original===d)))) {
+      plan.duplicates.push(d)
+      continue
+    }
+    if(events.some(o=>o.status!=='cancelled' && start(o)<end(copy) && end(o)>start(copy))) plan.busy.push(d)
+    plan.fresh.push(d)
+  }
+  return plan
+}
+function applyFill(model,id,daysToAdd){
+  const source=model.events.find(o=>o.id===id)
+  const daily=!source.series||source.freq==='day'
+  const firstKey=daily ? (source.series||id) : model.next
+  let last=daily ? source.until||source.date : source.date
+  for (const day of daysToAdd) {
+    const delta=stamp(day)-stamp(source.date)
+    const copy = {...source,id:model.next++,date:day,status:'planned',
+       series:firstKey,freq:'day',original:day,until:day,
+       tasks:source.tasks.map(t=>({...shift(t,delta),done:false,id:model.next++}))}
+    delete copy.prep
+    delete copy.demo
+    model.events.push(copy)
+    if(day>last)last=day
+  }
+  if(!source.series) Object.assign(source,{series:firstKey,original:source.date,freq:'day',until:last})
+  for(const o of model.events) if(o.series===firstKey) o.until=last
+}
+function spreadEvent(e,target,confirmed=false){
+  const plan=reservations(e,target,data.events)
+  if(!plan.fresh.length){
+    toast(plan.duplicates.length?'На выбранных днях уже есть это событие':'Выберите другой день')
+    return
+  }
+  if(plan.busy.length && !confirmed) return spreadDialog(e,target)
+  const msg='Добавлено в календарь · '+plan.fresh.length+(plan.duplicates.length?'  ·  Уже было · '+plan.duplicates.length:'')
+  commit(d=>applyFill(d,e.id,plan.fresh),msg,()=>{if(modal.open) closeModal()},true)
+}
+function spreadDialog(e,target) {
+  const fri=add(monday(e.date),4), sun=add(monday(e.date),6)
+  const shortcuts=[[fri,'До пятницы'],[sun,'До воскресенья'],[add(e.date,6),'На 7 дней']].filter(([d],i,list)=>d>e.date && validDay(d)&&!list.slice(i+1).some(([other])=>other===d))
+  const selected=target||shortcuts.find(([d])=>reservations(e,d,data.events).fresh.length)?.[0]||shortcuts[0]?.[0]||add(e.date,-1)
+  dialog('Повторить по дням',
+    `<form id="fillForm"><div class="fill-summary ${theme(e)}"><b>${esc(e.title)}</b><span>${long(e.date)} · ${span(e)}</span></div>
+    ${field('До какого дня включительно',dateInput('fillDate',selected))}
+    <div class="quickrange">${shortcuts.map(([d,label])=>btn('fillday:'+d,label,'outline')).join('')}</div>
+    <div id="fillPreview" aria-live="polite"></div>
+    <p class="hint">Время, место и напоминание сохранятся. Этапы начнутся заново. Каждую копию можно изменить отдельно.</p>
+    ${submit('Повторить','event:'+e.id)}</form>`,{class:'fillDialog'})
+  const control=$('#fillDate'),form=$('#fillForm'),button=$('button[type=submit]',form)
+  function show() {
+    const day=control.value
+    const plan=reservations(e,day,data.events)
+    button.disabled=plan.fresh.length===0
+    const ds=fillDays(e,day)
+    $$('.quickrange button',form).forEach(b=>b.classList.toggle('picked',b.dataset.act==='fillday:'+day))
+    const preview=ds.length && ds.length<=13 ? '<div class="fill-strip">'+[e.date,...ds].sort().map(d=>
+      `<span class="${d===e.date?'origin':plan.duplicates.includes(d)?'skip':plan.busy.includes(d)?'clash':''}">${days[weekday(d)]}<b>${num(d)}</b></span>`).join('')+'</div>':''
+    $('#fillPreview').innerHTML=preview+(ds.length?
+       '<div class="fill-count">Новых записей · '+plan.fresh.length+(plan.duplicates.length?' · Пропущено повторов · '+plan.duplicates.length:'')+'</div>':
+       '<p class="hint">Выберите другой день в пределах 365 дней от события.</p>')+
+       (plan.busy.length?warn('Время уже занято · '+plan.busy.slice(0,4).map(short).join(', ')+(plan.busy.length>4?' и ещё '+(plan.busy.length-4):'')+'. Можно сохранить обе встречи.'):'')
+    button.textContent=plan.busy.length?'Всё равно добавить':'Повторить'
+  }
+  control.oninput=show
+  form.onsubmit=ev=>{ev.preventDefault(); if(!button.disabled) spreadEvent(e,control.value,true)}
+  show()
+}
+function drawFill(g,col){
+  const e=g.e
+  const to=col.dataset.day
+  if(g.to===to) return
+  clearGhosts()
+  g.to=to
+  g.ok=to!==g.d
+  const plan=reservations(e,to,data.events)
+  for(const d of fillDays(e,to)){
+    const cell=$('.daycol[data-day="'+d+'"]',page)
+    if(!cell)continue
+    const top=min(e.time)*row/60+2.5
+    const height=Math.max(19,Math.min(e.duration,1440-min(e.time))*row/60-5)
+    const exists=plan.duplicates.includes(d),conflict=plan.busy.includes(d)
+    const label=exists?'Уже есть':conflict?'Занято':e.title
+    cell.insertAdjacentHTML('beforeend',`<div class="ghost fillghost ${exists?'skip':conflict?'clash':''}" style="top:${top}px;height:${height}px"><b>${esc(label)}</b><small>${span(e)}</small></div>`)
+  }
+  if(to!==g.d){
+    const r=col.getBoundingClientRect()
+    const preview=document.createElement('div')
+    preview.id='fillTip'
+    preview.textContent=short(g.d<to?g.d:to)+' – '+short(to>g.d?to:g.d)+' · +'+plan.fresh.length
+    preview.style.top=Math.max(8,Math.min(innerHeight-48,g.target.getBoundingClientRect().top-40))+'px'
+    preview.style.left=Math.max(8,Math.min(innerWidth-200,r.left+(r.width-184)/2))+'px'
+    document.body.append(preview)
+  }
+}
+function clearGhosts(){
+  $$('.ghost,#fillTip').forEach(el=>el.remove())
+}
+function mapActions(place) {
+  const label=place.trim()
+  if(!label||/^(онлайн|online|удалённо|удаленно|самостоятельно|без места|дома|zoom|google meet|teams|дистанционно)$/iu.test(label))return ''
+  const link=(url,caption)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${caption}${ic('ArrowUpRight',14)}</a>`
+  let direct=null
+  try{
+    const u=new URL(label)
+    const host=u.hostname
+    if(u.protocol==='https:' && !u.username && !u.password && !u.port &&
+       (['maps.app.goo.gl','maps.google.com','2gis.by','2gis.ru'].includes(host)||
+       (['www.google.com','google.com','www.google.by','yandex.ru','yandex.by','yandex.com','ya.ru','goo.gl'].includes(host) && /^\/maps(?:\/|$)/.test(u.pathname))))direct=u.href
+  }catch{}
+  if(!direct && /^\w+:\/\//i.test(label))return ''
+  const q=encodeURIComponent(label.toWellFormed?label.toWellFormed():label)
+  return '<span class="maplinks">'+(direct?link(direct,'Открыть на карте'):
+    link('https://www.google.com/maps/search/?api=1&query='+q,'Google Карты')+link('https://yandex.by/maps/?text='+q,'Яндекс Карты'))+'</span>'
 }
 
 function toast(msg, action = '', label = '', ms = 4400) {
@@ -3028,7 +3339,7 @@ function messageError(msg) {
   } else toast(msg, 'reload', 'Обновить', 9000)
 }
 async function commit(change, msg, after, canUndo = false) {
-  if (busy) return false
+  if (busy || authBusy) return false
   const next = structuredClone(data)
   try {
     change(next)
@@ -3062,6 +3373,7 @@ function closePop() {
   pop.innerHTML = ''
 }
 function closeModal() {
+  if(authBusy && $('#authForm button[type=submit]')?.disabled && !account) return
   if ($('#flash', modal)) document.body.append($('#flash', modal))
   if (modal.open) modal.close()
   modal.innerHTML = ''
@@ -3141,12 +3453,12 @@ function alarmCheck() {
   if (!data) return
   const t = now()
   for (const e of reminders(data.events, t)) {
-    if (e.demo || alarm(e) > t || alarm(e) < t - 3) continue
-    const key = storagePrefix+'alarm.' + e.id + '.' + alarm(e)
+    if (alarm(e) > t || alarm(e) < t - 3) continue
+    const key = pref('alarm.') + e.id + '.' + alarm(e)
     if (localStorage.getItem(key)) continue
     localStorage.setItem(key, '1')
     toast(e.time + ' · ' + e.title, 'event:' + e.id, 'Открыть', 32000)
-    if (localStorage.getItem(storagePrefix+'notify') === 'on' && window.Notification?.permission === 'granted') {
+    if (localStorage.getItem(pref('notify')) === 'on' && window.Notification?.permission === 'granted') {
       try {
         const notification = new Notification(e.title, { body: span(e) + ' · ' + e.place, tag: key })
         notification.onclick = () => {
@@ -3159,16 +3471,8 @@ function alarmCheck() {
 }
 async function boot() {
   try {
-    let res = await req()
-    if (!res.data) {
-      const samples = initial(today())
-      try {
-        res = { ...(await req({ version: 0, data: samples })), data: samples }
-      } catch (e) {
-        res = await req()
-        if (!res.data) throw e
-      }
-    }
+    const res=await initCalendars()
+    connectCalendar()
     data = res.data
     version = res.version
     if (validate(data)) throw Error('Не удалось прочитать данные календаря')
@@ -3269,6 +3573,23 @@ function handle(act, el) {
     case 'reload':
       location.reload()
       break
+    case 'signin':
+    case 'register':
+      authScreen(a==='register',$('#username')?.value || '')
+      break
+    case 'signout':
+      signOut()
+      break
+    case 'sync':
+      syncCalendar(true)
+      break
+    case 'spread':
+      spreadDialog(find(+b))
+      break
+    case 'fillday':
+      $('#fillDate').value=b
+      $('#fillDate').oninput()
+      break
     case 'profile':
     case 'settings':
       settings()
@@ -3368,13 +3689,15 @@ const clamp = (v, a, b) => Math.max(a, Math.min(v, b))
 const timeY = (e, el) =>
   clamp(Math.floor(((e.clientY - el.getBoundingClientRect().top) * 4) / row) * 15, 0, 1425)
 page.addEventListener('pointerdown', (ev) => {
-  if (ev.button || ev.pointerType === 'touch' || modal.open) return
+  const fill=!!ev.target.closest('.fill-grip')
+  if (ev.button || (ev.pointerType === 'touch' && !fill) || modal.open || busy || !ev.isPrimary) return
   const col = ev.target.closest('.daycol')
   if (!col) return
   const target = ev.target.closest('.event')
   const e = target ? find(target.dataset.id) : null
   const d = col.dataset.day
   drag = {
+    fill,
     col,
     d,
     e,
@@ -3391,22 +3714,26 @@ document.addEventListener('pointermove', (ev) => {
   const g = drag,
     e = g.e
   ev.preventDefault()
-  const col = g.resize || !e ? g.col : document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.daycol')
+  const col = g.resize ? g.col : document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.daycol')
   if (!col) {
     g.ok = false
-    $('.ghost')?.remove()
+    clearGhosts()
+    g.to=null
     return
   }
   g.ok = true
   if (!g.live) {
     g.live = true
     document.body.classList.add('dragging')
-    g.target?.classList.add('moving')
+    if(g.fill)document.body.classList.add('spreading')
+    else g.target?.classList.add('moving')
   }
+  if(g.fill){drawFill(g,col);return}
   const base = stamp(col.dataset.day),
     t = timeY(ev, col)
   if (!e) {
-    g.n = base + Math.min(t, g.t)
+    g.n = Math.min(base,g.base) + Math.min(t, g.t)
+    g.until=col===g.col?null:dayAt(Math.max(base,g.base))
     g.len = Math.abs(t - g.t) + 15
   } else if (g.resize) {
     g.n = start(e)
@@ -3419,7 +3746,13 @@ document.addEventListener('pointermove', (ev) => {
     g.n = base + clamp(start(e) - g.base + Math.round(((ev.clientY - g.y) * 4) / row) * 15, 0, 1439)
     g.len = e.duration
   }
-  $('.ghost')?.remove()
+  clearGhosts()
+  if(!e && g.until){
+    for(const d of seriesDates(dayAt(g.n),'day',g.until)){
+      $('.daycol[data-day="'+d+'"]',page).insertAdjacentHTML('beforeend',`<div class="ghost" style="top:${min(fmt(g.n))*row/60}px;height:${Math.max(24,g.len*row/60)}px">${fmt(g.n)} – ${fmt(g.n+g.len)}</div>`)
+    }
+    return
+  }
   col.insertAdjacentHTML(
     'beforeend',
     `<div class="ghost" style="top:${(Math.max(0, g.n - base) * row) / 60}px;height:${Math.max(26, (Math.min(g.len, base + 1440 - g.n) * row) / 60)}px">${fmt(g.n)} – ${fmt(g.n + g.len)}</div>`,
@@ -3429,13 +3762,17 @@ function finishDrag(apply) {
   const g = drag
   drag = null
   if (!g?.live) return
-  document.body.classList.remove('dragging')
+  document.body.classList.remove('dragging','spreading')
   g.target?.classList.remove('moving')
-  $('.ghost')?.remove()
+  clearGhosts()
   denyClick = true
   setTimeout(() => (denyClick = false), 80)
   if (!apply || !g.ok) return
-  if (!g.e) newEvent(dayAt(g.n), fmt(g.n), g.len)
+  if(g.fill){if(g.to&&g.to!==g.d)spreadEvent(g.e,g.to);return}
+  if (!g.e) {
+    newEvent(dayAt(g.n), fmt(g.n), g.len)
+    if(g.until){$('#freq').value='day';$('#until').value=g.until;previewTiming()}
+  }
   else if (start(g.e) !== g.n || g.e.duration !== g.len)
     moveEvent(g.e, { ...g.e, date: dayAt(g.n), time: fmt(g.n), duration: g.len })
 }
@@ -3532,7 +3869,7 @@ function results() {
 }
 function alarms() {
   const es = reminders(visible(), now())
-  page.innerHTML = `<div class="scroll"><div class="content"><div class="banner">${ic('BellRing', 20)}<span>${localStorage.getItem(storagePrefix+'notify') === 'on' ? 'Уведомления включены.' : 'Напоминания появятся в календаре.'} Оставьте вкладку открытой. Для учебных примеров сигналы отключены.</span>${btn('settings', 'Настроить', 'outline')}</div>
+  page.innerHTML = `<div class="scroll"><div class="content"><div class="banner">${ic('BellRing', 20)}<span>${localStorage.getItem(pref('notify')) === 'on' ? 'Уведомления включены.' : 'Напоминания появятся в календаре.'} Оставьте вкладку открытой. </span>${btn('settings', 'Настроить', 'outline')}</div>
   ${es.length ? grouped(es, 'alarms') : empty('Нет предстоящих напоминаний', 'Выберите время сигнала при создании события.', 'create', 'Создать событие')}</div></div>`
 }
 function home() {
@@ -3638,6 +3975,7 @@ function editor(e) {
   <div class="fields three">${field('Дата', dateInput('date', e.date))}${field('Начало', input('time', e.time, 'time', 'required'))}${field('Минут', input('duration', e.duration, 'number', 'min="1" max="1440" required'))}</div>
   <div id="timing"></div>
   ${field('Место', input('place', e.place, 'text', 'required maxlength="255" placeholder="Аудитория, адрес или онлайн"') + btn('online', 'Онлайн', 'online'), 'place')}
+  <div id="mapPreview"></div>
   <div class="fields">${field('Категория', select('category', categories(), e.cat))}${field('Приоритет', select('eventPriority', priorities, e.priority))}</div>
   <div class="fields">${field('Напоминание', select('reminder', reminderOptions(e.reminder), e.reminder ?? 'off'))}
   ${isEdit ? field('Статус', select('status', statuses, e.status)) : field('Повтор', select('freq', repeats, 'none'))}</div>
@@ -3772,6 +4110,7 @@ function addInline() {
 }
 function previewTiming() {
   const e = readEvent()
+  $('#mapPreview').innerHTML=mapActions(e.place)
   if ($('#freq')) $('#untilwrap').hidden = $('#freq').value === 'none'
   if (
     !validDay(e.date) ||
@@ -3859,10 +4198,11 @@ function detail(id) {
     <h2>${esc(e.title)}</h2>
     <div class="statusline">${statusTag(e)} ${flag(e.priority)} ${priorities[e.priority]} приоритет</div>
     ${row('CalendarDays', long(e.date) + ' · ' + span(e))}
-    ${row('MapPin', esc(e.place))}
+    ${row('MapPin', esc(e.place)+mapActions(e.place))}
     ${row('Bell', e.status !== 'planned' ? 'Напоминание отключено' : e.reminder === null ? 'Без напоминания' : reminderText(e.reminder) + ' · ' + when(alarm(e)))}
     ${e.series ? row('Repeat2', repeats[e.freq] + ' до ' + short(e.until) + ' · встреча за ' + short(e.original)) : ''}
     ${e.note ? row('AlignLeft', esc(e.note)) : ''}
+    ${btn('spread:'+id,ic('CalendarRange',17)+'Повторить по дням','repeat-action')}
     ${e.prep ? prepInfo(e) : ''}
     ${clash.length ? warn('Пересекается с «' + esc(clash[0].title) + '» (' + span(clash[0]) + ')') : ''}
     <hr><div class="row"><h3>Подготовка ${tasks.length ? '· ' + progress(e) : ''}</h3>${btn('task:' + id, ic('Plus', 16) + 'Добавить этап', 'textbutton')}</div>
@@ -4136,7 +4476,7 @@ function exportICS() {
           ].join('\n'),
         ),
     )
-    if (e.reminder !== null && e.status === 'planned' && !e.demo)
+    if (e.reminder !== null && e.status === 'planned')
       lines.push(
         'BEGIN:VALARM',
         'ACTION:DISPLAY',
@@ -4164,20 +4504,18 @@ function exportICS() {
   saveFile('TimeFlow.ics', 'text/calendar;charset=utf-8', lines.map(fold).join('\r\n'))
 }
 function settings() {
-  const demo = data.events.filter((e) => e.demo).length
   const notifications =
-    localStorage.getItem(storagePrefix+'notify') === 'on' && window.Notification?.permission === 'granted'
+    localStorage.getItem(pref('notify')) === 'on' && window.Notification?.permission === 'granted'
   dialog(
     'Настройки',
-    `<div class="profile"><span class="avatar">TF</span><div><h3>Мой календарь</h3><small>Минское время (GMT+3)</small></div></div>
+    `<div class="profile"><span class="avatar">${initials()}</span><div><h3>${account?esc(account.name):'Гостевой календарь'}</h3><small>${account?'В облаке · ':''}Минск (GMT+3)</small></div></div>${userActions()}
   ${field('Напоминание по умолчанию', select('defaultAlarm', reminderOptions(data.def, false), data.def))}
   <div class="pref"><span>Уведомления браузера</span>${btn('notify', notifications ? 'Выключить' : 'Включить', 'outline')}</div>
-  <p class="hint">Сигналы работают при открытой вкладке. Для примеров они отключены.</p>
-  <hr><h3>Календарь и данные</h3><p class="hint">Записи сохраняются в этом браузере. Для другого устройства скачайте копию и загрузите её там.</p>
+  <p class="hint">Сигналы работают при открытой вкладке.</p>
+  <hr><h3>Календарь и данные</h3><p class="hint">${account?'Изменения сохраняются в аккаунте. Копии JSON и ICS содержат ваши записи в открытом виде.':'Гостевые записи сохраняются только в этом браузере. При регистрации их можно скопировать в аккаунт.'}</p>
   ${btn('export', ic('CalendarDays') + 'Экспорт в календарь (.ics)', 'popitem')}
   ${btn('backup', ic('Download') + 'Скачать копию (.json)', 'popitem')}
   ${btn('restore', ic('Upload') + 'Загрузить копию TimeFlow', 'popitem')}<input type="file" id="fromfile" accept=".json,application/json" hidden>
-  ${demo ? btn('democlear', ic('Eraser') + 'Убрать примеры (' + demo + ')', 'popitem red') : ''}
   <hr><h3>Горячие клавиши</h3><p class="hint keys"><kbd>C</kbd> Создать <kbd>T</kbd> Сегодня <kbd>/</kbd> Поиск<br><kbd>D</kbd> День <kbd>W</kbd> Неделя <kbd>M</kbd> Месяц</p>`,
   )
   $('#defaultAlarm').onchange = (e) => {
@@ -4189,7 +4527,7 @@ function settings() {
     if (!f) return
     try {
       if (f.size > 1750000) throw Error('Размер файла превышает 1,75 МБ')
-      const parsed = JSON.parse(await f.text())
+      const parsed = cleanedCalendar(JSON.parse(await f.text()))
       const issue = validate(parsed)
       if (issue) throw Error(issue)
       confirmAction(
@@ -4221,9 +4559,9 @@ async function toggleNotify() {
     messageError('Браузер не поддерживает системные уведомления. Напоминания внутри календаря останутся.')
     return
   }
-  if (Notification.permission === 'granted' && localStorage.getItem(storagePrefix+'notify') === 'on')
-    localStorage.removeItem(storagePrefix+'notify')
-  else if ((await Notification.requestPermission()) === 'granted') localStorage.setItem(storagePrefix+'notify', 'on')
+  if (Notification.permission === 'granted' && localStorage.getItem(pref('notify')) === 'on')
+    localStorage.removeItem(pref('notify'))
+  else if ((await Notification.requestPermission()) === 'granted') localStorage.setItem(pref('notify'), 'on')
   else {
     messageError('Для уведомлений разрешите доступ в настройках браузера.')
     return
@@ -4262,6 +4600,7 @@ function moreActions(a, b, c, el) {
       break
     case 'online':
       $('#place').value = 'Онлайн'
+      previewTiming()
       clearErrors()
       break
     case 'inlineadd':
@@ -4397,16 +4736,6 @@ function moreActions(a, b, c, el) {
       break
     case 'notify':
       toggleNotify()
-      break
-    case 'democlear':
-      confirmAction(
-        'Убрать учебные примеры?',
-        'Все примеры и добавленные к ним этапы будут удалены. Ваши собственные события останутся.',
-        'Убрать примеры',
-        () =>
-          commit((d) => (d.events = d.events.filter((e) => !e.demo)), 'Примеры удалены', closeModal, true),
-        'settings',
-      )
       break
   }
 }
