@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wAxOAynswgwr5XUIGkN6yP3AqNgAN3w0BXJLr4pPmkg='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://pylzsdkfoschzwejbqtp.supabase.co; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E4nN4vz5OsRE6qFrXxkfMTUJuhT5joHHAggM9TNiwM0='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://pylzsdkfoschzwejbqtp.supabase.co; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Личный календарь с напоминаниями, сроками подготовки и поиском свободного времени.">
     <meta name="theme-color" content="#087b66">
@@ -2280,12 +2280,130 @@ hr {
   #bar .seg button{padding:0 7px}
 }
 
+
+
+/* The countdown stays visible while the timeline scrolls. */
+.daystrip,.fest-controls,.fest-options,.fest-row,.fest-actions,.fest-hero,.fest-check {display:flex;align-items:center}
+.daystrip{height:44px;justify-content:space-between;gap:12px;padding:0 18px;background:#f5faf8;border-bottom:1px solid #e1ece7}
+#page>.daystrip + :is(.timeline,.monthview,.compactmonth){height:calc(100% - 44px)}
+.content>.daystrip{margin:16px 0;border-radius:10px;border:1px solid #e1ece7}
+.fest-link,.clock-link{height:34px;gap:9px;color:#226451;font-size:13px;font-weight:550;min-width:0;padding:0 8px;white-space:nowrap}
+.fest-link:hover,.clock-link:hover{background:#e5f2ec}
+.fest-link .fest-name,.holiday-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.fest-date{font-size:12px;font-weight:460;color:#657771}
+.fest-link time,.clock-link time,.fest-hero time{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fest-link time{background:#dff1e9;color:#076652;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:650}
+.clock-link{color:#4b5e5c;flex-shrink:0;font-weight:480;gap:6px}
+.clock-link i{width:7px;height:7px;border-radius:50%;background:#df564a}
+.clock-link time{color:#253d3a;font-size:14px;font-weight:620}
+.timeslots{position:relative}
+.timeslots:has(.todaycol)::after{content:'';position:absolute;top:var(--marker);left:var(--gutter);right:0;height:1px;background:#df4d413b;pointer-events:none;z-index:2}
+.hours{z-index:5}
+.now-label{font-size:12px;font-weight:650;line-height:20px;position:absolute;left:50%;transform:translate(-50%,-50%);padding:0 6px;border-radius:6px;background:#c63933;box-shadow:0 0 0 2px white;color:white}
+.timenow{background:#e2473c;box-shadow:0 1px 0 #ffffffac;z-index:5}
+.timenow:before{width:9px;height:9px;top:-3.5px;left:-4px;box-shadow:0 0 0 1px white}
+.miniGrid .celebrate{position:relative}
+.miniGrid .celebrate:after{content:'';position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:#d79b3a}
+.miniGrid .celebrate.current:after{background:white}
+.holiday-dot{--accent:#d79b3a}
+.timehead.has-dates{height:98px}
+.dateblock{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) 25px;padding-bottom:5px}
+.holiday-chip,.timehead .holiday-chip,.single .timehead .holiday-chip{flex-direction:row;justify-content:flex-start;gap:5px;background:#fff2d9;color:#81510e;padding:3px 7px;border-radius:6px;font-size:12px;font-weight:570;min-width:0;max-width:100%;min-height:22px}
+.timehead .holiday-chip,.single .timehead .holiday-chip{margin:0 4px;max-width:calc(100% - 8px)}
+.single .timehead .holiday-chip:after{content:none}
+.timehead button.holiday-chip span{letter-spacing:-.015em;font-size:12px;text-transform:none}
+.timehead button.holiday-chip b{font-size:11px;width:auto;height:auto;color:inherit}
+.holiday-chip:hover,.timehead .holiday-chip:hover{background:#ffe9be}
+.phoneagenda>.holiday-chip,.content>.holiday-chip{width:100%;padding:10px 12px;margin:6px 0;font-size:14px}
+.fest-content{max-width:970px}
+.fest-controls,.fest-hero{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fest-options,.fest-actions{gap:10px;flex-wrap:wrap}
+.fest-toggle{padding:9px;font-size:13px;color:var(--sub)}
+.fest-toggle.enabled{color:var(--teal)}
+.fest-hero{background:#edf7f3;border:1px solid #d6ebe3;padding:24px 28px;border-radius:16px;margin:22px 0 6px;color:#075543}
+.fest-hero small{display:flex;gap:7px;align-items:center;color:#417165;font-size:13px;font-weight:510}
+.fest-hero .fest-title{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.04em;font-weight:640;text-align:left;overflow-wrap:anywhere;max-width:100%;margin:7px 0 6px}
+.fest-hero .fest-title:hover{color:var(--teal);background:none;text-decoration:underline;text-underline-offset:4px}
+.fest-hero time{font-weight:620;font-size:clamp(19px,2vw,27px);letter-spacing:-.04em;white-space:nowrap}
+.fest-content h3{margin:28px 0 8px}
+.fest-copy{min-width:0;flex:1}
+.fest-row{gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.fest-item{flex:1;min-width:0;justify-content:flex-start;padding:10px 8px;gap:15px;text-align:left;font-size:15px;overflow-wrap:anywhere}
+.fest-copy b{font-weight:570}
+.fest-item small{display:block;color:var(--sub);margin-top:5px;font-size:13px}
+.fest-item:hover{background:var(--paper)}
+.fest-num{width:46px;height:49px;display:grid;justify-items:center;align-content:center;flex-shrink:0;background:#f2f5f4;color:#51655e;border-radius:10px;font-size:12px;text-transform:lowercase}
+.fest-num b{font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums}
+.fest-row:has(.pinned) .fest-num,.fest-pin.pinned{background:var(--light);color:#00634f}
+.fest-pin{height:34px;flex-shrink:0;border:1px solid var(--line);color:#506061;gap:6px;font-size:13px;padding:0 12px;font-weight:530}
+.fest-pin:hover{background:#f0f7f4;color:#00634f;border-color:#accfc2}
+.fest-actions{margin-top:12px}
+.fest-details section{padding:12px 0;overflow-wrap:anywhere}
+.fest-details section + section{border-top:1px solid var(--line)}
+.fest-details h3 svg{color:var(--teal);margin-right:5px}
+.fest-details small{color:var(--sub);display:block;margin-top:8px}
+.fest-check{gap:9px;cursor:pointer;margin:16px 0;font-size:14px}
+.fest-check input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--teal);cursor:pointer}
+.fest-check:has(:disabled){color:var(--soft)}
+#fest-form .field{margin-bottom:14px}
+.result-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.result-buttons button{font-size:14px;height:39px;font-weight:550;border:1px solid var(--line);gap:7px}
+.result-buttons .finish{background:#eef8f3;border-color:#d6ede3;color:#066754}
+.result-buttons .skip{background:#f5f5f6;color:#57606d}
+.result-buttons .finish:is(:hover,.chosen){color:white;background:#087b66;border-color:#087b66}
+.result-buttons .skip:is(:hover,.chosen){color:white;background:#5d6877;border-color:#5d6877}
+.stat.skipped{background:#f1eef6;color:#645279}
+:is(.event,.mitem):is(.done,.skipped){opacity:.66;filter:saturate(.52)}
+:is(.event,.mitem).skipped{opacity:.59;filter:saturate(.15);outline:1px dashed var(--accent);outline-offset:-1px}
+:is(.event,.mitem):is(.done,.skipped):is(:hover,:focus-visible){opacity:.97;filter:none}
+:is(.eventtitle,.mitem)>svg{margin-right:4px;vertical-align:-2px;stroke-width:2.3}
+.infoRow:is(.done,.skipped) :is(.eventclock,.stripe,.rowtext,.rowpriority){opacity:.65;filter:saturate(.5)}
+.infoRow:is(.done,.skipped) .stat{max-width:none;flex-shrink:0}
+@media(max-width:760px){
+ .daystrip{padding:0 7px;gap:4px}
+ .fest-link,.clock-link{padding:0 4px;gap:6px;font-size:12px}
+ .fest-date,.clock-link span{display:none}
+ .fest-link time{font-size:11px;padding:4px 6px}
+ .clock-link time{font-size:13px}
+ .now-label{font-size:11px;padding:0 4px}
+ .timehead.has-dates{height:81px}
+ .fest-hero{display:grid;padding:18px;gap:12px;margin-top:12px}
+ .fest-hero time{font-size:23px}
+ .fest-controls{gap:8px;align-items:stretch;flex-direction:column}
+ .fest-options{gap:0;justify-content:space-between}
+ .fest-toggle{font-size:12px;padding:9px 2px;gap:5px}
+ .fest-row{gap:3px}
+ .fest-item{gap:9px;padding:9px 0;font-size:14px}
+ .fest-item small{font-size:11.5px}
+ .fest-num{width:37px;height:44px;font-size:11px}
+ .fest-pin{padding:0 7px;font-size:12px;gap:4px}
+ .fest-row .icon{width:28px}
+ .result-buttons button{gap:5px;font-size:13px}
+ .infoRow:is(.done,.skipped) .rowpriority{display:none}
+ .fest-details+footer{flex-wrap:wrap}
+}
+@media(max-width:385px){
+ .fest-link>svg:last-child,.fest-row .fest-pin svg{display:none}
+ .result-buttons{gap:6px}
+ .fest-row .fest-pin{padding:0 5px}
+ .result-buttons button{font-size:12px}
+}
+
+.eventtime>svg:first-child{display:none}
+@media(pointer:coarse){
+ .eventtime,.event.tiny .eventtitle{touch-action:none;cursor:grab}
+ .eventtime{padding-block:3px;margin-block:-3px}
+ .eventtime>svg:first-child{display:inline-block;margin-right:-3px}
+ .week .eventtime{gap:3px;font-size:11px}
+}
+
 </style>
     
     
     <script type="module">
 // Lucide icons, ISC license. See Lucide-LICENSE.txt.
 const icons={
+ "Gift": '<path d="M4 10v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10M12 7v14M12 7C11 1 5 1 5 4.5 5 7 8 7 12 7c1-6 7-6 7-2.5C19 7 16 7 12 7Z"/><rect x="2" y="7" width="20" height="4" rx="1"/>',
  "Plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
  "X": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
  "Menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>",
@@ -2407,7 +2525,7 @@ const alarm = (e) => start(e) - e.reminder
 const byTime = (a, b) => start(a) - start(b) || a.id - b.id
 const shift = (o, n) => ({ ...o, date: dayAt(start(o) + n), time: fmt(start(o) + n) })
 const priorities = { high: 'Высокий', medium: 'Средний', low: 'Низкий' }
-const statuses = { planned: 'Запланировано', done: 'Завершено', cancelled: 'Отменено' }
+const statuses = { planned: 'Запланировано', done: 'Выполнено', skipped: 'Пропущено', cancelled: 'Отменено' }
 const repeats = {
   none: 'Не повторять',
   day: 'Каждый день',
@@ -2491,6 +2609,8 @@ function validate(data) {
       if (o !== e && typeof o.done !== 'boolean') return 'Укажите состояние этапа'
     }
   }
+  const holidayIssue = validateHolidays(data,ids,integer,str)
+  if (holidayIssue) return holidayIssue
   const validTasks = new Set(data.events.filter((e) => !e.prep).flatMap((e) => e.tasks.map((t) => t.id)))
   if (data.events.some((e) => e.prep && !validTasks.has(e.prep))) return 'Нет связанного этапа подготовки'
   return ''
@@ -2530,7 +2650,7 @@ function gaps(
   events,
   { date, days = 7, from = 480, to = 1260, duration = 60, at = now(), before = Infinity },
 ) {
-  const busy = events.filter((e) => e.status !== 'cancelled').sort(byTime)
+  const busy = events.filter((e) => occupies(e)).sort(byTime)
   const out = []
   for (let i = 0; i < days; i++) {
     let base = stamp(add(date, i)),
@@ -2554,7 +2674,7 @@ function initial() {
     { id: 'personal', name: 'Личное', color: 'green' },
     { id: 'sport', name: 'Спорт', color: 'orange' },
   ]
-  const data = { next: 1, def: 15, categories, events: [] }
+  const data = holidayDefaults({ next: 1, def: 15, categories, events: [] })
   return data
 }
 
@@ -2708,6 +2828,7 @@ const sidebarItems = {
   cal: ['CalendarDays', 'Календарь'],
   list: ['ListTodo', 'Список задач'],
   alarms: ['Bell', 'Напоминания'],
+  holidays: ['Gift', 'Праздники'],
 }
 const views = { day: 'День', week: 'Неделя', month: 'Месяц' }
 const visible = () => byFilter(data.events, { priority, hidden })
@@ -2726,7 +2847,7 @@ function miniCal() {
     ${dates(mini)
       .map(
         (d, i) =>
-          `<button type="button" data-act="day:${d}" title="${long(d)}" class="${month(d) !== month(mini) ? 'muted' : ''} ${section === 'cal' && view === 'week' && week === monday(d) ? 'inweek' : ''} ${d === date ? 'chosen' : ''} ${d === today() ? 'current' : ''}"><span>${num(d)}</span></button>`,
+          `<button type="button" data-act="day:${d}" title="${long(d)}${esc(onHoliday(d).map(h=>' · '+h.title).join(''))}" class="${onHoliday(d).length ? 'celebrate ' : ''}${month(d) !== month(mini) ? 'muted' : ''} ${section === 'cal' && view === 'week' && week === monday(d) ? 'inweek' : ''} ${d === date ? 'chosen' : ''} ${d === today() ? 'current' : ''}"><span>${num(d)}</span></button>`,
       )
       .join('')}</div></section>`
 }
@@ -2772,31 +2893,30 @@ function render(reset = false) {
     else timeline(reset ? null : old)
   } else if (section === 'list') list()
   else if (section === 'alarms') alarms()
+  else if (section === 'holidays') holidayPage()
   else home()
   if (section !== 'cal' && !reset && old) $('.scroll', page).scrollTop = old
-  if (small())
+  if (small() && section !== 'holidays')
     page.insertAdjacentHTML('beforeend', btn('create', ic('Plus', 26), 'float', 'Создать событие'))
 }
 function monthGrid() {
   const ds = dates(date),
     events = visible()
   if (small()) return phoneMonth(ds, events)
-  page.innerHTML = `<div class="monthview"><div class="mnames">${days.map((d) => `<span>${d}</span>`).join('')}</div><div class="mcells" style="--weeks:${ds.length / 7}">${ds
+  page.innerHTML = `${dayStrip()}<div class="monthview"><div class="mnames">${days.map((d) => `<span>${d}</span>`).join('')}</div><div class="mcells" style="--weeks:${ds.length / 7}">${ds
     .map((d) => {
       const es = events.filter((e) => e.date === d)
-      const limit = Math.min(
-        5,
-        Math.max(1, Math.floor(((page.clientHeight - 42) / (ds.length / 7) - 60) / 25)),
-      )
-      return `<div data-day="${d}" class="mcell ${month(d) === month(date) ? '' : 'other'}">${btn('oneday:' + d, num(d), d === today() ? 'nowday' : '', long(d))}
+      const chip = holidayChip(d)
+      const limit = Math.max(0, Math.min(5,Math.floor(((page.clientHeight - 86) / (ds.length / 7) - 60) / 25)) - (chip ? 1 : 0))
+      return `<div data-day="${d}" class="mcell ${month(d) === month(date) ? '' : 'other'}">${btn('oneday:' + d, num(d), d === today() ? 'nowday' : '', long(d))}${chip}
     ${es
       .slice(0, limit)
       .map((e) =>
         btn(
           'event:' + e.id,
-          `<strong>${e.time}</strong> ${esc(e.title)}`,
+          `${statusIcon(e)}<strong>${e.time}</strong> ${esc(e.title)}`,
           'mitem ' + theme(e) + ' ' + e.status,
-          e.title + ' · ' + span(e) + ' · ' + priorities[e.priority],
+          e.title + ' · ' + span(e) + ' · ' + priorities[e.priority] + ' · ' + statuses[e.status],
         ),
       )
       .join('')}
@@ -2827,10 +2947,10 @@ function eventHtml({ e, lane, group }, base) {
     h = Math.min(1440, end(e) - base) - y
   const w = 100 / group.ends.length,
     height = Math.max(19, (h * row) / 60 - 5)
-  const label = e.title + ', ' + span(e) + '. ' + priorities[e.priority] + ' приоритет. ' + e.place
+  const label = e.title + ', ' + span(e) + '. ' + priorities[e.priority] + ' приоритет. ' + e.place + '. ' + statuses[e.status]
   const badge =
-    e.status === 'done'
-      ? ic('CircleCheck', 14)
+    statusIcon(e)
+      ? ''
       : e.series
         ? ic('Repeat2', 13)
         : e.priority === 'high'
@@ -2842,7 +2962,7 @@ function eventHtml({ e, lane, group }, base) {
       ? `<span class="eventsub tasks">${ic('SquareCheckBig', 13)} ${progress(e)}<i><b style="width:${(100 * count(e)) / e.tasks.length}%"></b></i></span>`
       : `<span class="eventsub">${ic('MapPin', 13)}<span>${esc(e.place)}</span></span>`
   return `<button type="button" class="event ${theme(e)} ${e.status} ${height < 45 ? 'tiny' : ''} ${height < 83 ? 'compact' : ''} ${height > 110 ? 'tall' : ''}" data-id="${e.id}" data-act="event:${e.id}" title="${esc(label)}" aria-label="${esc(label)}" style="top:${(y * row) / 60 + 2.5}px;height:${height}px;left:calc(${w * lane}% + 3px);width:calc(${w}% - 6px)">
-  <span class="eventtitle">${esc(e.title)}</span><span class="eventtime">${span(e)} ${badge}</span>${sub}
+  <span class="eventtitle">${statusIcon(e)}${esc(e.title)}</span><span class="eventtime" title="Потяните за время, чтобы перенести событие">${ic("GripVertical",13)}${span(e)} ${badge}</span>${sub}
   ${end(e) <= base + 1440 ? '<span class="resize" title="Изменить длительность"></span>' : ''}
   ${view==='week'&&start(e)>=base?'<span class="fill-grip" title="Потяните влево или вправо, чтобы повторить по дням" data-act="spread:'+e.id+'"></span>':''}</button>`
 }
@@ -2850,9 +2970,9 @@ function timeline(previous) {
   const week = view === 'week',
     ds = week ? range(7).map((i) => add(monday(date), i)) : [date]
   const events = visible()
-  row = Math.max(small() ? 66 : 61, Math.min(93, Math.round((page.clientHeight - 82) / 10.25)))
-  page.innerHTML = `<div class="timeline ${week ? 'week' : 'single'}" style="--cols:${ds.length};--row:${row}px">
-    <div class="timehead"><div class="zone" title="Минск, UTC+3">GMT+3</div>${ds.map((d) => btn('oneday:' + d, `<span>${days[weekday(d)]}</span><b>${num(d)}</b>`, (d === today() ? 'nowday ' : '') + (weekday(d) > 4 ? 'weekend' : ''), long(d))).join('')}</div>
+  row = Math.max(small() ? 66 : 61, Math.min(93, Math.round((page.clientHeight - 126) / 10.25)))
+  page.innerHTML = `${dayStrip()}<div class="timeline ${week ? 'week' : 'single'}" style="--cols:${ds.length};--row:${row}px">
+    ${dayHeading(ds)}
     <div class="scroll"><div class="timeslots"><div class="hours">${range(23)
       .map((n) => `<span style="top:${(n + 1) * row}px">${pad(n + 1)}:00</span>`)
       .join('')}</div>
@@ -2868,7 +2988,7 @@ function timeline(previous) {
       .join('')}</div></div></div>`
   const scroll = $('.scroll', page)
   $('.timehead').style.setProperty('--sb', scroll.offsetWidth - scroll.clientWidth + 'px')
-  scroll.scrollTop = previous ?? row * 7.7
+  scroll.scrollTop = previous ?? (ds.includes(today()) ? Math.max(0, (now()%1440)*row/60 - scroll.clientHeight*0.41) : row*7.7)
   if (week && small()) {
     const dw = $('.daycol').offsetWidth
     scroll.scrollLeft = Math.max(0, (weekday(date) - 1) * dw)
@@ -2880,15 +3000,31 @@ function timeline(previous) {
   }
   currentLine()
 }
+
+function dayHeading(ds) {
+  const hasDays = ds.some(d => onHoliday(d).length)
+  return `<div class="timehead${hasDays ? ' has-dates' : ''}"><div class="zone" title="Минск, UTC+3">GMT+3</div>${ds.map(d => {
+    const day = btn('oneday:' + d, `<span>${days[weekday(d)]}</span><b>${num(d)}</b>`,
+      (d === today() ? 'nowday ' : '') + (weekday(d) > 4 ? 'weekend' : ''), long(d))
+    return hasDays ? `<div class="dateblock">${day}${holidayChip(d)}</div>` : day
+  }).join('')}</div>`
+}
 function currentLine() {
   $('.timenow')?.remove()
-  const n = now(),
-    col = $('.todaycol')
-  if (col)
-    col.insertAdjacentHTML(
-      'beforeend',
-      `<div class="timenow" style="top:${((n % 1440) * row) / 60}px"></div>`,
-    )
+  $('.now-label')?.remove()
+  const n = now(), col = $('.todaycol'), hours = $('.hours')
+  if (!col || !hours) return
+  const y = ((n % 1440) * row) / 60
+  for (const tick of $$('span',hours)) tick.hidden = Math.abs(parseFloat(tick.style.top)-y)<19
+  $('.timeslots').style.setProperty('--marker',y+'px')
+  hours.insertAdjacentHTML('beforeend',`<time class="now-label" style="top:clamp(11px,${y}px,100% - 11px)">${fmt(n)}</time>`)
+  col.insertAdjacentHTML('beforeend',`<div class="timenow" style="top:${y}px"></div>`)
+}
+function updateClock() {
+  const clock = $('#clock')
+  if (clock) clock.textContent = fmt(now())
+  for (const el of $$('time[data-until]')) el.textContent = remaining(el.dataset.until)
+  currentLine()
 }
 
 // Small landscape at the foot of the navigation rail.
@@ -2937,6 +3073,262 @@ function landscape() {
   <g fill="none" stroke="#698880" stroke-width="1.55" stroke-linecap="round"><path d="M46 35q5-1 8 3 2-5 8-6M70 24q4 0 6 3 3-4 7-4M83 40q3-1 5 2 2-3 5-3"/></g></svg>`)
 }
 
+
+
+// All-day dates are independent of timed appointments and never block available slots.
+const byDays = {
+  '01-01':'Новый год', '01-02':'Новогодние каникулы', '01-07':'Православное Рождество',
+  '03-08':'День женщин', radunitsa:'Радуница', '05-01':'Праздник труда',
+  '05-09':'День Победы', '07-03':'День Независимости Беларуси',
+  '11-07':'День Октябрьской революции', '12-25':'Католическое Рождество',
+}
+function radunitsa(y) {
+  // Julian Easter, converted to a Gregorian calendar date, plus nine days.
+  const d = (19 * (y % 19) + 15) % 30
+  const e = (2 * (y % 4) + 4 * (y % 7) - d + 34) % 7
+  const shift = Math.floor(y / 100) - Math.floor(y / 400) - 2
+  return add(y + '-03-22', d + e + shift + 9)
+}
+function holidayDefaults(model) {
+  model.holidays ??= []
+  model.belarus ??= true
+  model.countdown ??= 'auto'
+  return model
+}
+function validateHolidays(model, ids, integer, str) {
+  holidayDefaults(model)
+  if (!Array.isArray(model.holidays) || typeof model.belarus !== 'boolean') return 'Проверьте праздники'
+  const choices = new Set(['auto','off',...Object.keys(byDays)])
+  for (const h of model.holidays) {
+    if (!h || !integer(h.id) || ids.has(h.id) || h.id >= model.next ||
+        !str(h.title, 100) || !validDay(h.date) || typeof h.annual !== 'boolean')
+      return 'Проверьте дату и название праздника'
+    ids.add(h.id)
+    choices.add(String(h.id))
+    h.title = h.title.trim()
+  }
+  if (!choices.has(model.countdown)) return 'Проверьте выбранный праздник'
+  return ''
+}
+function holidaysForYear(y) {
+  const personal = data.holidays.flatMap(h => {
+    const day = y + h.date.slice(4)
+    if (day < h.date || (!h.annual && day !== h.date) || !validDay(day)) return []
+    return [{ key:String(h.id), title:h.title, date:day, own:true, annual:h.annual }]
+  })
+  if (!data.belarus) return personal
+  return personal.concat(Object.entries(byDays).map(([key,title]) => ({
+    key, title, date:key === 'radunitsa' ? radunitsa(y) : y + '-' + key,
+  })))
+}
+let holidayModel
+const holidayIndex = new Map()
+function onHoliday(day) {
+  if (holidayModel !== data) {
+    holidayModel = data
+    holidayIndex.clear()
+  }
+  const y = +day.slice(0,4)
+  if (!holidayIndex.has(y)) {
+    const map = new Map()
+    for (const h of holidaysForYear(y)) {
+      if (!map.has(h.date)) map.set(h.date,[])
+      map.get(h.date).push(h)
+    }
+    holidayIndex.set(y,map)
+  }
+  return holidayIndex.get(y).get(day) || []
+}
+function holidayList(base = today()) {
+  const y = +base.slice(0,4)
+  const list = data.holidays.map(h => {
+    let day = h.date
+    if (h.annual && day < base) {
+      // The next leap day can be eight years away at a century boundary.
+      for (let year = y; year <= Math.min(y+8,2199); year++) {
+        const candidate = year + day.slice(4)
+        if (candidate >= base && validDay(candidate)) { day = candidate; break }
+      }
+    }
+    return {key:String(h.id), title:h.title, own:true, annual:h.annual, date:day}
+  })
+  if (data.belarus) {
+    for (const [key,title] of Object.entries(byDays)) {
+      const inYear = year => key === 'radunitsa' ? radunitsa(year) : year + '-' + key
+      const day = inYear(y)
+      list.push({key,title,date:day < base ? inYear(y + 1) : day})
+    }
+  }
+  return list.sort((a,b) => a.date.localeCompare(b.date))
+}
+function selectedHoliday(list = holidayList(), base = today()) {
+  if (data.countdown === 'off') return null
+  return list.find(h => h.key === data.countdown && h.date >= base) || list.find(h => h.date >= base)
+}
+function remaining(day, at = now()) {
+  const left = stamp(day) - at
+  if (left <= 0) return day === dayAt(at) ? 'Сегодня' : 'Праздник прошёл'
+  return (left >= 1440 ? Math.floor(left / 1440) + ' д ' : '') +
+    (left >= 60 ? Math.floor(left % 1440 / 60) + ' ч ' : '') + pad(left % 60) + ' мин'
+}
+const ticker = day => `<time data-until="${day}" datetime="${day}">${remaining(day)}</time>`
+function holidayChip(day) {
+  const items = onHoliday(day)
+  if (!items.length) return ''
+  return btn('holidayDay:' + day, ic('Gift',14) + '<span>' + esc(items[0].title) + '</span>' +
+    (items.length > 1 ? `<b>+${items.length-1}</b>` : ''), 'holiday-chip', items.map(h=>h.title).join(' · '))
+}
+function dayStrip() {
+  const h = selectedHoliday()
+  const label = h ? `<span class="fest-name">${esc(h.title)}</span><span class="fest-date">${short(h.date)}</span>${ticker(h.date)}` : '<span>Праздники</span>'
+  return `<div class="daystrip">${btn('section:holidays',ic('Gift',17)+label+ic('ChevronRight',14),'fest-link')}
+    ${btn('clock',`<i></i><span>Сейчас</span><time id="clock">${fmt(now())}</time>`,'clock-link','К текущему времени · Минск')}</div>`
+}
+function pinHoliday(h) {
+  if (h.date < today()) return ''
+  const active = h.key === data.countdown
+  return btn('count:' + (active ? 'auto' : h.key),ic(active ? 'Check' : 'Timer',16) +
+    (active ? 'Закреплён' : 'Отсчёт'), 'fest-pin' + (active ? ' pinned' : ''),
+    (active ? 'Вернуть автоматический выбор' : 'Включить отсчёт') + ' · ' + h.title)
+}
+function holidayRow(h) {
+  const d = h.date
+  const label = h.own ? (h.annual ? 'Каждый год' : 'Личный праздник') : 'Беларусь'
+  const future = d >= today()
+  const dateLabel = `<span class="fest-num"><b>${num(d)}</b>${monthsGen[month(d)].slice(0,3)}</span>`
+  return `<div class="fest-row">
+    ${btn('holidayDay:'+d, dateLabel + `<span class="fest-copy"><b>${esc(h.title)}</b><small>${long(d)} · ${label}</small></span>`, 'fest-item')}
+    ${future ? pinHoliday(h) : ''}
+    ${h.own ? ib('holidayEdit:' + h.key,'Pencil','Изменить праздник «'+h.title+'»',17) : ''}
+    </div>`
+}
+function holidayPage() {
+  const list = holidayList(), base = today(), h = selectedHoliday(list,base)
+  const past = list.filter(x=>x.date < base).reverse(), next = list.filter(x=>x.date >= base)
+  const chosen = h && data.countdown === h.key
+  const hero = h ? `<section class="fest-hero">
+      <div class="fest-copy"><small>${ic('Gift',17)} ${chosen ? 'Мой отсчёт' : 'Ближайший праздник'}</small>
+      ${btn('holidayDay:' + h.date,esc(h.title) + ic('ArrowUpRight',18),'fest-title')}<small>${long(h.date)}</small></div>
+      ${ticker(h.date)}</section>` : ''
+  page.innerHTML = `<div class="scroll"><div class="content fest-content">
+    <div class="fest-controls">${btn('holidayEdit',ic('Plus',18)+'Добавить праздник','primary')}
+    <div class="fest-options">${btn('localDays',ic(data.belarus?'CheckSquare':'Square',17)+'Праздники Беларуси','fest-toggle' + (data.belarus?' enabled':''))}
+    ${btn('count:'+(data.countdown==='off'?'auto':'off'),ic(data.countdown==='off'?'Timer':'EyeOff',16)+(data.countdown==='off'?'Включить отсчёт':'Скрыть отсчёт'),'fest-toggle')}</div></div>
+    ${hero}
+    ${chosen ? btn('count:auto','Показывать ближайший праздник','textbutton auto-count') : ''}
+    <h3>Предстоящие</h3>${next.map(holidayRow).join('') || '<p class="hint">Добавьте день рождения, годовщину или другую важную дату.</p>'}
+    ${past.length ? '<h3>Прошедшие</h3>'+past.map(holidayRow).join('') : ''}
+    </div></div>`
+}
+function holidayDetail(day) {
+  const onDay = onHoliday(day), upcoming = holidayList()
+  dialog(long(day),`<div class="fest-details">${onDay.map(h => {
+    const next = upcoming.find(x=>x.key===h.key)
+    return `<section><h3>${ic('Gift',19)} ${esc(h.title)}</h3>
+      <p class="hint">${h.own ? (h.annual ? 'Каждый год' : 'Личный праздник') : 'Праздники Беларуси' } · ${ticker(day)}</p>
+      <div class="fest-actions">${next && next.date >= today() ? pinHoliday(next) : ''}
+      ${h.own ? btn('holidayEdit:'+h.key,ic('Pencil',15)+'Изменить','textbutton') : ''}</div>
+      ${next && next.date !== day && next.date >= today() ? `<small>Ближайшая дата для отсчёта — ${long(next.date)}</small>` : ''}
+      </section>`
+  }).join('')}</div>
+  <footer>${btn('holidayEdit::'+day, ic('Plus',16)+'Добавить праздник','plain')}
+  ${btn('visitDay:'+day,'Открыть день','primary')}</footer>`)
+}
+function holidayEditor(id,day) {
+  const h = data.holidays.find(x=>x.id===+id)
+  const picked = h ? data.countdown===String(h.id) : data.countdown === 'auto'
+  dialog(h ? 'Изменить праздник' : 'Добавить праздник',`<form id="fest-form">
+    ${field('Название',input('festName',h?.title||'','text','required maxlength="100" placeholder="Например, день рождения" autocomplete="off"'))}
+    ${field('Дата',dateInput('festDate',h?.date || day || (date >= today() ? date : today())))}
+    <label class="fest-check"><input type="checkbox" id="festAnnual" ${h?.annual?'checked':''}>Повторять каждый год</label>
+    <label class="fest-check"><input type="checkbox" id="festPin" ${picked?'checked':''}>Показывать отсчёт в календаре</label>
+    <p class="hint" id="fest-preview"></p>
+    ${submit('Сохранить','close',h ? ib('holidayDelete:'+h.id,'Trash2','Удалить праздник',18,'red') : '')}
+    </form>`,{focus:'#festName'})
+  const f = $('#fest-form'), dayInput = $('#festDate'), annual = $('#festAnnual'), pin = $('#festPin')
+  function preview() {
+    const passed = !annual.checked && dayInput.value < today()
+    pin.disabled = passed
+    $('#fest-preview').textContent = passed ? 'Для прошедшей даты отсчёт недоступен.' :
+      annual.checked && dayInput.value.endsWith('-02-29') ? 'Повторяется только в високосные годы.' :
+      'Отсчёт идёт до полуночи по Минску. В календаре виден один отсчёт.'
+  }
+  dayInput.oninput = annual.onchange = preview
+  preview()
+  f.onsubmit = ev => {
+    ev.preventDefault()
+    clearErrors()
+    const title = $('#festName').value.trim(), day = dayInput.value
+    if (!title) return errorField('festName','Введите название')
+    if (!validDay(day)) return errorField('festDate','Проверьте дату')
+    const repeat = annual.checked, show = pin.checked && (repeat || day >= today())
+    return commit(model => {
+      const item = {id:h?.id ?? model.next++,title,date:day,annual:repeat}
+      if (h) model.holidays[model.holidays.findIndex(x=>x.id===h.id)] = item
+      else model.holidays.push(item)
+      if (show) model.countdown = String(item.id)
+      else if (model.countdown === String(item.id)) model.countdown = 'auto'
+    }, h ? 'Праздник изменён' : 'Праздник добавлен',closeModal,true)
+  }
+}
+function deleteHoliday(key) {
+  const item = data.holidays.find(x => x.id===+key)
+  if (!item) return
+  confirmAction('Удалить праздник?', '«'+item.title+'»'+(item.annual?' исчезнет из календаря за все годы.':' исчезнет из календаря.'),
+    'Удалить', () => commit(model=>{
+      model.holidays = model.holidays.filter(x=>x.id!==item.id)
+      if (model.countdown === key) model.countdown='auto'
+    },'Праздник удалён',closeModal,true),'holidayEdit:'+key)
+}
+
+
+function holidayAction(a,b,c) {
+  switch (a) {
+    case 'clock':
+      go(today(), view==='month' ? 'day' : view)
+      break
+    case 'visitDay':
+      closeModal()
+      go(b,'day')
+      break
+    case 'holidayDay':
+      holidayDetail(b)
+      break
+    case 'holidayEdit':
+      holidayEditor(b,c)
+      break
+    case 'holidayDelete':
+      deleteHoliday(b)
+      break
+    case 'localDays':
+      return commit(d => {
+        d.belarus = !d.belarus
+        if (!d.belarus && Object.hasOwn(byDays,d.countdown)) d.countdown='auto'
+      }, data.belarus?'Праздники Беларуси скрыты':'Праздники Беларуси видны',null,true)
+    case 'count':
+      return commit(d=>{d.countdown=b}, b==='off'?'Отсчёт скрыт':b==='auto'?'Выбран ближайший праздник':'Отсчёт закреплён в календаре',() => {
+        closeModal()
+        if (section==='holidays') $('.scroll',page).scrollTop=0
+      },true)
+  }
+}
+
+
+function resultButtons(e) {
+  if (e.status==='cancelled') return ''
+  return `<div class="result-buttons">
+    ${btn('finish:'+e.id,ic('CircleCheck',17)+'Выполнено','finish'+(e.status==='done'?' chosen':''))}
+    ${btn('skip:'+e.id,ic('CircleX',17)+'Пропущено','skip'+(e.status==='skipped'?' chosen':''))}
+  </div>`
+}
+function statusIcon(e) {
+  if (e.status==='done') return ic('CircleCheck',14)
+  if (e.status==='skipped') return ic('CircleX',14)
+  return ''
+}
+function occupies(e) {
+  return e.status !== 'cancelled' && e.status !== 'skipped'
+}
 
 const storagePrefix='timeflow:'+new URL('.',location.href).pathname+':'
 const guestKey=storagePrefix+'calendar.v1'
@@ -3119,7 +3511,7 @@ function accountView(user,record) {
   clearTimeout(undoTimer)
   $('#flash').hidden=true
   $('#flash').replaceChildren()
-  data=record.data
+  data=holidayDefaults(record.data)
   version=record.version
   q=state=priority=listDay=''
   hidden=[]
@@ -3147,7 +3539,7 @@ function userActions(){
 function authScreen(register=false,login=''){
   if(account||busy||authBusy)return
   layout.classList.remove('open')
-  const existing=data.events.length
+  const existing=data.events.length+data.holidays.length
   dialog(register?'Регистрация':'Вход в TimeFlow',
     `<div class="auth-switch">${btn('signin','Вход',register?'':'selected')}${btn('register','Регистрация',register?'selected':'')}</div>
     <p class="hint auth-note">${register?'Выберите логин и пароль. Ваш календарь будет доступен на телефоне и компьютере.':'Войдите, чтобы открыть свой календарь на этом устройстве.'}</p>
@@ -3211,7 +3603,7 @@ function reservations(e, target, events) {
       plan.duplicates.push(d)
       continue
     }
-    if(events.some(o=>o.status!=='cancelled' && start(o)<end(copy) && end(o)>start(copy))) plan.busy.push(d)
+    if(events.some(o=>occupies(o) && start(o)<end(copy) && end(o)>start(copy))) plan.busy.push(d)
     plan.fresh.push(d)
   }
   return plan
@@ -3496,6 +3888,7 @@ async function boot() {
 
 function handle(act, el) {
   const [a, b, c] = act.split(':')
+  if (['holidayEdit','holidayDay','holidayDelete','visitDay','count','clock','localDays'].includes(a)) return holidayAction(a,b,c)
   switch (a) {
     case 'menu':
       layout.classList.toggle(innerWidth <= 1050 ? 'open' : 'collapsed')
@@ -3690,7 +4083,7 @@ const timeY = (e, el) =>
   clamp(Math.floor(((e.clientY - el.getBoundingClientRect().top) * 4) / row) * 15, 0, 1425)
 page.addEventListener('pointerdown', (ev) => {
   const fill=!!ev.target.closest('.fill-grip')
-  if (ev.button || (ev.pointerType === 'touch' && !fill) || modal.open || busy || !ev.isPrimary) return
+  if (ev.button || (ev.pointerType === 'touch' && !fill && !ev.target.closest('.eventtime,.event.tiny .eventtitle')) || modal.open || busy || !ev.isPrimary) return
   const col = ev.target.closest('.daycol')
   if (!col) return
   const target = ev.target.closest('.event')
@@ -3779,15 +4172,30 @@ function finishDrag(apply) {
 document.addEventListener('pointerup', () => finishDrag(true))
 document.addEventListener('pointercancel', () => finishDrag(false))
 window.addEventListener('blur', () => finishDrag(false))
-let lastMinute = now()
-setInterval(() => {
-  if (!data || lastMinute === now()) return
-  const dayChange = dayAt(lastMinute) !== today()
-  lastMinute = now()
-  if ((dayChange || section === 'alarms' || section === 'home') && !modal.open && !drag) render()
-  else currentLine()
-  alarmCheck()
-}, 8000)
+
+let lastMinute = now(), needsDayUpdate = false
+function tick() {
+  const n = now()
+  if (!data || (n === lastMinute && !needsDayUpdate)) return
+  const changed = n !== lastMinute
+  if (dayAt(lastMinute) !== dayAt(n)) {
+    if (date === dayAt(lastMinute) && section === 'cal' && !modal.open && !drag) jump(dayAt(n))
+    needsDayUpdate = true
+  }
+  lastMinute = n
+  if (!drag && !modal.open && (needsDayUpdate || section === 'alarms' || section === 'home')) {
+    render()
+    needsDayUpdate = false
+  }
+  if (changed) {
+    updateClock()
+    alarmCheck()
+  }
+}
+setInterval(tick, 1000)
+document.addEventListener('visibilitychange',tick)
+window.addEventListener('focus',tick)
+
 boot()
 
 function opts(dict, k) {
@@ -3812,7 +4220,7 @@ function infoRow(e, mode = 'list') {
     `<span class="eventclock"><b>${e.time}</b><small>${fmt(end(e))}</small></span><i class="stripe"></i>
   <span class="rowtext"><b>${esc(e.title)}</b><small>${mode === 'alarms' ? ic('Bell', 14) + 'Сигнал ' + when(alarm(e)) : esc(e.place)}${e.tasks.length ? ' · Подготовка ' + progress(e) : ''}</small></span>
   <span class="rowpriority">${flag(e.priority)} ${priorities[e.priority]}</span>${e.status !== 'planned' ? statusTag(e) : ''}${ic('ChevronRight', 16)}`,
-    'infoRow ' + theme(e),
+    'infoRow ' + theme(e) + ' ' + e.status,
   )
 }
 function grouped(arr, mode) {
@@ -3881,7 +4289,7 @@ function home() {
     .flatMap((e) => e.tasks.filter((t) => !t.done).map((t) => ({ ...t, parent: e })))
     .sort(byTime)
   const slots = gaps(data.events, { date: day, days: 1, duration: 30 })
-  page.innerHTML = `<div class="scroll"><div class="content"><h2>${dayName(day)}</h2>
+  page.innerHTML = `<div class="scroll"><div class="content"><h2>${dayName(day)}</h2>${dayStrip()}${holidayChip(day)}
   <div class="homegrid"><div><section class="listgroup"><h3>Расписание на день</h3>${es.map((e) => infoRow(e)).join('') || empty('На сегодня планов нет', 'Можно добавить встречу или выделить время на отдых.', 'create', 'Создать событие')}</section>
   <section class="listgroup"><h3>Свободное время до 21:00</h3>${slots.length ? slots.map(([a, b]) => btn('slot:' + a + ':30', ic('ClockPlus', 17) + fmt(a) + ' – ' + fmt(b) + '<span class="grow"></span>' + lengthText(b - a), 'slot')).join('') : '<p class="hint">На сегодня свободных интервалов нет.</p>'}</section></div>
   <section class="listgroup"><h3>Осталось подготовить · ${tasks.length}</h3>${tasks.map((t) => btn('event:' + t.parent.id, `${flag(t.priority)}<span class="rowtext"><b>${esc(t.title)}</b><small class="${start(t) < now() ? 'red' : ''}">${when(start(t))} · ${esc(t.parent.title)}</small></span>${ic('ChevronRight', 16)}`, 'infoRow prep')).join('') || '<p class="hint">Все этапы подготовки выполнены.</p>'}</section>
@@ -3932,8 +4340,8 @@ const conflicts = (e) =>
   data.events.filter(
     (o) =>
       o.id !== e.id &&
-      o.status !== 'cancelled' &&
-      e.status !== 'cancelled' &&
+      occupies(o) &&
+      occupies(e) &&
       start(o) < end(e) &&
       end(o) > start(e),
   )
@@ -4138,6 +4546,9 @@ function previewTiming() {
     (missed.length ? warn('Этапов со сроком позже начала встречи · ' + missed.length) : '')
 }
 function moveEvent(old, next, inForm = false) {
+  const reactivated = ['done','skipped'].includes(old.status) && next.status===old.status &&
+    start(old)!==start(next) && start(next)>now()
+  if (reactivated) next = {...next,status:'planned'}
   const diff = start(next) - start(old),
     pending = next.tasks.filter((t) => !t.done),
     late = pending.filter((t) => start(t) > start(next)),
@@ -4148,7 +4559,7 @@ function moveEvent(old, next, inForm = false) {
       (d) => {
         d.events[d.events.findIndex((o) => o.id === old.id)] = updated
       },
-      diff ? 'Событие перенесено' : 'Событие изменено',
+      reactivated ? 'Событие перенесено и возвращено в план' : diff ? 'Событие перенесено' : 'Событие изменено',
       () => {
         closeModal()
         if (section === 'cal' && inForm) {
@@ -4164,6 +4575,7 @@ function moveEvent(old, next, inForm = false) {
       'Изменение расписания',
       `<h3>${esc(next.title)}</h3>
     <p class="copy">${when(start(old))} — ${fmt(end(old))}<br><b>${when(start(next))} — ${fmt(end(next))}</b></p>
+    ${reactivated ? '<p class="hint">Событие снова будет запланировано.</p>' : ''}
     ${next.series ? `<p class="hint">Меняется только встреча за ${short(next.original)}.</p>` : ''}
     ${clash.length ? warn('В это время есть «' + esc(clash[0].title) + '» (' + span(clash[0]) + ').') : ''}
     ${late.length ? warn('После переноса часть сроков окажется позже начала встречи.') : ''}
@@ -4197,6 +4609,7 @@ function detail(id) {
     `<div class="details">
     <h2>${esc(e.title)}</h2>
     <div class="statusline">${statusTag(e)} ${flag(e.priority)} ${priorities[e.priority]} приоритет</div>
+    ${resultButtons(e)}
     ${row('CalendarDays', long(e.date) + ' · ' + span(e))}
     ${row('MapPin', esc(e.place)+mapActions(e.place))}
     ${row('Bell', e.status !== 'planned' ? 'Напоминание отключено' : e.reminder === null ? 'Без напоминания' : reminderText(e.reminder) + ' · ' + when(alarm(e)))}
@@ -4219,10 +4632,10 @@ function detail(id) {
     </div>`,
       )
       .join('')}
-    ${!e.prep && e.status === 'planned' && tasks.some((t) => !t.done && !data.events.some((o) => o.prep === t.id && o.status !== 'cancelled')) ? btn('plan:' + id, ic('CalendarClock', 17) + 'Распланировать подготовку', 'secondary plan') : ''}
+    ${!e.prep && e.status === 'planned' && tasks.some((t) => !t.done && !data.events.some((o) => o.prep === t.id && occupies(o))) ? btn('plan:' + id, ic('CalendarClock', 17) + 'Распланировать подготовку', 'secondary plan') : ''}
     <footer>${ib('delete:' + id, 'Trash2', 'Удалить событие', 18, 'red')}${ib('copy:' + id, 'Copy', 'Дублировать', 18)}<span class="grow"></span>
     ${e.status === 'planned' ? btn('cancel:' + id, 'Отменить встречу', 'plain') : ''}
-    ${btn('status:' + id, e.status === 'planned' ? 'Завершить' : 'Вернуть в план', 'primary')}</footer></div>`,
+    ${e.status === 'planned' ? '' : btn('status:' + id,'Вернуть в план', 'primary')}</footer></div>`,
     { extra: btn('edit:' + id, ic('Pencil', 16) + 'Изменить', 'textbutton') },
   )
 }
@@ -4329,7 +4742,7 @@ function slots(task, parent) {
 function plan(id) {
   const e = find(id)
   const pending = e.tasks
-    .filter((t) => !t.done && !data.events.some((o) => o.prep === t.id && o.status !== 'cancelled'))
+    .filter((t) => !t.done && !data.events.some((o) => o.prep === t.id && occupies(o)))
     .sort(byTime)
   dialog(
     'План подготовки',
@@ -4466,7 +4879,7 @@ function exportICS() {
       'DTEND:' + stampUTC(end(e)),
       'SUMMARY:' + safe(e.title),
       'LOCATION:' + safe(e.place),
-      'STATUS:' + (e.status === 'cancelled' ? 'CANCELLED' : 'CONFIRMED'),
+      'STATUS:' + (!occupies(e) ? 'CANCELLED' : 'CONFIRMED'),
       'CATEGORIES:' + safe(category(e.cat).name),
       'DESCRIPTION:' +
         safe(
@@ -4486,6 +4899,16 @@ function exportICS() {
       )
     lines.push('END:VEVENT')
   }
+
+  for (const h of data.holidays) {
+    lines.push('BEGIN:VEVENT','UID:tf-holiday-'+h.id+'@timeflow.local','DTSTAMP:'+stampUTC(now()),
+      'DTSTART;VALUE=DATE:'+h.date.replaceAll('-',''),
+      'DTEND;VALUE=DATE:'+add(h.date,1).replaceAll('-',''),
+      'TRANSP:TRANSPARENT','SUMMARY:'+safe(h.title),'CATEGORIES:Праздники')
+    if (h.annual) lines.push('RRULE:FREQ=YEARLY')
+    lines.push('END:VEVENT')
+  }
+
   lines.push('END:VCALENDAR', '')
   const fold = (s) => {
     let out = '',
@@ -4685,14 +5108,15 @@ function moreActions(a, b, c, el) {
         'event:' + id,
       )
       break
-    case 'status':
-      update(
-        (x) => (x.status = x.status === 'planned' ? 'done' : 'planned'),
-        'Статус изменён',
-        closeModal,
-        true,
-      )
+
+    case 'finish':
+    case 'skip':
+    case 'status': {
+      const status = a === 'status' || (a==='finish' && e.status==='done') || (a==='skip' && e.status==='skipped')
+        ? 'planned' : a === 'finish' ? 'done' : 'skipped'
+      update(x => { x.status=status },status === 'planned' ? 'Событие снова в плане' : statuses[status],closeModal,true)
       break
+    }
     case 'slots':
       slots()
       break
@@ -4741,7 +5165,7 @@ function moreActions(a, b, c, el) {
 }
 
 function prepButton(t, id) {
-  const block = data.events.find((o) => o.prep === t.id && o.status !== 'cancelled')
+  const block = data.events.find((o) => o.prep === t.id && occupies(o))
   if (block)
     return ib(
       'event:' + block.id,
@@ -4766,23 +5190,23 @@ function prepInfo(e) {
 }
 function phoneMonth(ds, events) {
   const onDate = events.filter((e) => e.date === date)
-  page.innerHTML = `<div class="scroll compactmonth"><div class="mnames">${days.map((d) => `<span>${d}</span>`).join('')}</div>
+  page.innerHTML = `${dayStrip()}<div class="scroll compactmonth"><div class="mnames">${days.map((d) => `<span>${d}</span>`).join('')}</div>
   <div class="phonegrid">${ds
     .map((d) => {
       const es = events.filter((e) => e.date === d)
-      const dots = [...new Set(es.map((e) => theme(e)))].slice(0, 4)
+      const dots = [...(onHoliday(d).length ? ['holiday-dot'] : []),...new Set(es.map((e) => theme(e)))].slice(0, 4)
       return btn(
         'day:' + d,
         `<b>${num(d)}</b><span>${dots.map((t) => `<i class="${t}"></i>`).join('')}</span>`,
         (d === today() ? 'current ' : '') +
           (d === date ? 'picked ' : '') +
           (month(d) !== month(date) ? 'dim' : ''),
-        long(d) + ' · событий ' + es.length,
+        long(d) + onHoliday(d).map(h=>' · '+h.title).join('') + ' · событий ' + es.length,
       )
     })
     .join('')}</div>
   <div class="phoneagenda"><div class="row"><h3>${dayName(date)}</h3>${btn('oneday:' + date, ic('CalendarDays', 16) + 'Открыть день', 'textbutton')}</div>
-  ${onDate.length ? onDate.map((e) => infoRow(e)).join('') : btn('create', ic('Plus', 17) + 'Создать событие', 'outline wide')}</div></div>`
+  ${holidayChip(date)}${onDate.length ? onDate.map((e) => infoRow(e)).join('') : btn('create', ic('Plus', 17) + 'Создать событие', 'outline wide')}</div></div>`
 }
 
 </script>
