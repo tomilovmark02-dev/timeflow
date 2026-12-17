@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E4nN4vz5OsRE6qFrXxkfMTUJuhT5joHHAggM9TNiwM0='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://pylzsdkfoschzwejbqtp.supabase.co; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gjncBu1NED4+yIYeTY40NyLHVRZzek6oDglAcBKzfIw='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src https://pylzsdkfoschzwejbqtp.supabase.co; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Личный календарь с напоминаниями, сроками подготовки и поиском свободного времени.">
     <meta name="theme-color" content="#087b66">
@@ -2397,12 +2397,155 @@ hr {
  .week .eventtime{gap:3px;font-size:11px}
 }
 
+
+/* Preview changes before moving appointments */
+.change-day,.plan-link,.tf-prefs,.tf-check,.flex-actions,.plan-rules,.late-head,.late-presets,.plan-state,.manual-info,.proposal-head,.plan-blocked,.proposed,.draw-options{display:flex;align-items:center}
+.change-day{margin-left:auto;gap:4px;flex-shrink:0}
+.plan-link,.time-pin,.time-short,.draw-options button{height:32px;font-size:13px;font-weight:540;gap:6px;color:#346258;padding:0 10px;white-space:nowrap}
+.plan-link:hover,.time-pin:hover,.time-short:hover,.draw-options button:hover{background:#e2f2eb;color:#086754}
+.daystrip .fest-link{flex-shrink:1;overflow:hidden}
+.daystrip .clock-link{border-left:1px solid #d6e5df;padding-left:13px;border-radius:0 7px 7px 0}
+.tf-options{background:#f5f8f7;border-radius:10px;padding:12px}
+.tf-prefs,.plan-rules,.flex-actions,.draw-options{gap:9px 22px;flex-wrap:wrap}
+.tf-check{gap:7px;cursor:pointer;font-size:13px;font-weight:520;color:#395050;min-height:23px}
+.tf-check input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--teal);cursor:pointer}
+.tf-check:has(:checked){color:var(--teal)}
+.tf-check:focus-within{text-decoration:underline;text-underline-offset:4px}
+#briefFields{margin-top:11px;display:grid;gap:9px}
+.tf-options .hint{margin:8px 0 0;font-size:12px}
+#briefFields .hint{margin:0}
+.flex-actions{gap:7px;margin:0 0 14px}
+.time-pin,.time-short,.draw-options button{border:1px solid var(--line);color:#51615f}
+.time-pin.locked,.time-short{color:#086554;background:#e8f6f0;border-color:#ceebdf}
+.time-short:hover,.time-pin.locked:hover{background:#d5eee4}
+.eventtitle .tf-mark{vertical-align:-1px;margin-right:3px}
+dialog.planner-dialog{width:min(570px,calc(100vw - 24px))}
+.planner-dialog .dialog-top{margin-bottom:17px}
+#planner{font-variant-numeric:tabular-nums}
+.late-panel,.manual-info{background:#f1f8f5;border:1px solid #dceee5;border-radius:13px;padding:16px}
+.manual-info{gap:11px;color:#215e51}
+.manual-info .hint{margin:4px 0 0}
+.late-head{justify-content:space-between;font-size:14px;gap:6px;color:#3e645d;flex-wrap:wrap}
+.late-head output{font-size:17px;font-weight:640;letter-spacing:-.03em;color:#075c4f}
+#delayTime{appearance:none;display:block;padding:0;width:100%;margin:4px 0 9px;border:none;box-shadow:none;background:transparent;accent-color:var(--teal);cursor:ew-resize;height:34px}
+#delayTime:focus-visible{outline:2px solid #087b66;outline-offset:2px}
+#delayTime::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,#087b66 var(--pos),#d6e5df var(--pos))}
+#delayTime::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;border:2px solid white;margin-top:-7px;background:#087b66;box-shadow:0 1px 5px #0e463e50}
+#delayTime::-moz-range-track{height:5px;background:#d6e5df}
+#delayTime::-moz-range-progress{height:5px;background:#087b66}
+#delayTime::-moz-range-thumb{width:17px;height:17px;border-radius:50%;border:2px solid white;background:#087b66}
+.late-presets{gap:7px}
+.late-presets button{height:33px;flex:1;background:white;color:#35544c;border:1px solid #dceae5;font-size:13px;font-weight:560}
+.late-presets button:hover{background:#def1e9}
+.late-presets button[aria-pressed=true]{color:white;background:#087b66;border-color:#087b66}
+.plan-rules{margin:15px 0}
+.plan-state{font-size:14px;color:#096650;gap:8px;background:#edfaf4;padding:11px 12px;border-radius:10px}
+.plan-state.obstructed{color:#99511c;background:#fff3e1}
+.proposal,.plan-blocked{padding:10px 12px;margin:10px 0;background:#f8faf9;border-radius:9px;border-left:3px solid var(--accent)}
+.proposal-head{gap:8px;justify-content:space-between}
+.proposal-head span{font-size:12px;font-weight:540;color:#066c59;flex-shrink:0}
+.proposed{gap:6px;margin-top:5px;font-weight:530;font-size:13px;color:#255548}
+.was,.plan-note,.proposal small,.plan-blocked small{display:block;color:#63716c;font-size:12px;margin-top:4px;line-height:1.45}
+.plan-blocked{align-items:flex-start;gap:8px;border-color:#dc9645;background:#fff9f0;color:#7a451a}
+.plan-blocked svg{margin-top:2px}
+.plan-note{margin-top:13px}
+.planner-dialog footer{position:sticky;bottom:-1px;margin-top:13px;padding:12px 0 8px;background:white;z-index:3}
+.draw-options{margin:10px 0 6px;gap:6px}
+.draw-options button{height:31px;font-size:12px;padding:0 8px}
+.draw-options #drawTime{color:var(--teal);margin-left:auto}
+#selectionBar{justify-content:flex-start;background:#e5f6ef;color:#076354;font-size:14px;font-weight:550}
+#selectionBar button{margin-left:auto}
+#page.select-time :is(.daycol,.event,.resize,.eventtime,.fill-grip,.now-grip){cursor:crosshair;touch-action:none}
+#page.select-time .event{pointer-events:none}
+#page.select-time .now-grip{display:none}
+.hours .now-label{display:flex;align-items:center;gap:2px;cursor:ns-resize;touch-action:none;user-select:none;z-index:7}
+.hours .now-label:hover,.hours .now-label:focus-visible{background:#076c5a}
+.timenow .now-grip{position:absolute;left:0;top:-4px;width:100%;height:10px;border-radius:0;cursor:ns-resize;pointer-events:auto;touch-action:none}
+.timenow .now-grip:hover{background:linear-gradient(transparent 6px,#dc493c1e 6px 12px,transparent 12px)}
+.plan-band,.plan-ghost{position:absolute;pointer-events:none;left:0;right:0;z-index:6}
+.plan-band{background:repeating-linear-gradient(130deg,#1d957927 0 6px,#1d957943 6px 8px);border-bottom:2px dashed #087b66;border-top:1px solid #087b664d}
+.plan-band.conflict{background:repeating-linear-gradient(130deg,#d58b2126 0 6px,#d289223d 6px 8px);border-color:#c88428}
+.plan-band:after{content:'';position:absolute;right:0;bottom:-5px;width:12px;height:8px;border-radius:5px;background:#0b806a}
+.plan-band.conflict:after{background:#bf7826}
+.plan-ghost{background:var(--tint);border-radius:7px;border:1px dashed var(--accent);left:3px;right:3px;padding:3px 6px;font-size:12px;font-weight:560;color:var(--fg);overflow:hidden}
+.event.plan-was{opacity:.34}
+.event.plan-stays{outline:2px solid #c88428;outline-offset:-2px}
+#planTip{position:fixed;z-index:40;width:min(254px,calc(100vw - 16px));pointer-events:none;display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:#153e34;color:white;box-shadow:0 6px 24px #172f2f28;overflow-wrap:anywhere;line-height:1.35;font-size:13px}
+#planTip b{font-size:15px}
+#planTip small{color:#c8ede1;font-size:12px}
+.dragging .now-grip,.select-time .now-grip{pointer-events:none}
+#page:has(.plan-band) .float{visibility:hidden}
+#planTip span,#planTip small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(min-width:761px) and (max-width:1260px){
+  .daystrip .fest-date{display:none}
+  .daystrip{gap:5px;padding:0 9px}
+  .plan-link{padding:0 6px}
+}
+@media(max-width:760px){
+  .plan-link{padding:0;width:32px;height:38px}
+  .plan-link span,.daystrip .clock-link span{display:none}
+  .daystrip .clock-link{padding-left:6px}
+  .daystrip .fest-link>svg:last-child{display:none}
+  .daystrip .fest-link .fest-name{min-width:0}
+  .change-day{gap:0}
+  .daystrip .fest-link{gap:4px}
+  .tf-check{font-size:12px;gap:5px;min-height:28px}
+  .tf-prefs,.plan-rules{gap:6px 13px}
+  .tf-prefs .tf-check svg{display:none}
+  .tf-options{padding:9px}
+  .late-panel{padding:12px}
+  .late-presets{gap:5px}
+  .late-presets button{font-size:12px;height:36px}
+  .late-head output{font-size:16px}
+  #selectionBar{font-size:12px;gap:5px}
+  .plan-state{font-size:13px}
+  .time-pin,.time-short{font-size:12px;height:36px}
+  .draw-options #drawTime{margin-left:0}
+  #planTip{max-width:214px}
+  .draw-options button{height:34px}
+  .planner-dialog footer{gap:4px}
+}
+@media(max-width:385px){
+  .free-fields.fields.three{grid-template-columns:1fr 1fr}
+  .free-fields.fields.three .field:first-child{grid-column:span 2}
+  .free-fields.fields.three .field:last-child{grid-column:auto}
+  .daystrip .clock-link i{display:none}
+  .daystrip .fest-link time{padding:4px}
+}
+@media(pointer:coarse){
+  .hours .now-label:before{content:'';position:absolute;inset:-9px -4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .planner-dialog[open]{animation:plan-in .16s ease-out}
+ @keyframes plan-in{from{transform:translateY(7px);opacity:.65}to{transform:translateY(0);opacity:1}}
+}
+
+.next-lock,.time-key{display:flex;align-items:center;font-size:13px;color:var(--sub);gap:6px}
+.next-lock{margin:0 0 11px}
+.next-lock span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.next-lock b{margin-left:auto;color:var(--ink)}
+.time-key{margin:6px 0 13px;justify-content:space-between;font-size:12px;flex-wrap:wrap}
+.time-budget{position:relative;background:#e6eeeb;border-radius:4px;height:7px;overflow:hidden}
+.time-budget i{position:absolute;height:100%;left:0;background:#579c8d;transition:width .14s,left .14s}
+.time-budget i+i{background:var(--accent);box-shadow:0 0 0 2px white}
+.try-limit{color:#895420;font-size:13px;margin:0 0 11px;line-height:1.55}
+.try-limit button{margin:2px 0 0;display:block;font-size:13px;padding:2px 0;text-align:left}
+.slot-plans{margin-bottom:10px}
+.slot-plans .change-day{flex-wrap:wrap}
+.slot-plans .plan-link{width:auto;height:32px;font-size:13px;background:#edf7f3}
+.slot-plans .plan-link span{display:inline}
+@media(max-width:390px){.time-key{font-size:11px}}
+
 </style>
     
     
     <script type="module">
 // Lucide icons, ISC license. See Lucide-LICENSE.txt.
 const icons={
+ "Lock":'<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
+ "Unlock":'<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.8-1.6M12 15v2"/>',
+ "Scissors":'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/>',
+ "Corner":'<path d="M5 4v9a3 3 0 0 0 3 3h12m-5-5 5 5-5 5"/>',
  "Gift": '<path d="M4 10v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10M12 7v14M12 7C11 1 5 1 5 4.5 5 7 8 7 12 7c1-6 7-6 7-2.5C19 7 16 7 12 7Z"/><rect x="2" y="7" width="20" height="4" rx="1"/>',
  "Plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
  "X": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
@@ -2583,6 +2726,10 @@ function validate(data) {
   for (const e of data.events) {
     if (!e || !cats.has(e.cat) || !Object.hasOwn(statuses, e.status) || !Array.isArray(e.tasks))
       return 'Проверьте параметры события'
+    if (e.fixed!=null && typeof e.fixed!=='boolean') return 'Проверьте закрепление времени'
+    if (e.brief!=null && (!integer(e.brief,e.duration-1) || e.prep)) return 'Проверьте длительность короткой версии'
+    if ([e.briefTitle,e.restTitle,e.partTitle].some(t=>t!=null && (typeof t!=='string' || t.length>255)))
+      return 'Сократите название части задачи'
     if (!str(e.place, 255)) return 'Укажите место'
     if (typeof e.note !== 'string' || e.note.length > 6000) return 'Сократите описание'
     if (!integer(e.duration, 1440)) return 'Укажите длительность от 1 минуты до суток'
@@ -2885,6 +3032,7 @@ function topbar() {
   ${account?btn('profile', initials(), 'avatar','Профиль · '+account.name):btn('signin',ic('UserRound',16)+'Войти','outline loginbtn','Войти или зарегистрироваться')}</div>`
 }
 function render(reset = false) {
+  if(drawing) stopDrawing()
   const old = $('.scroll', page)?.scrollTop
   sidebar()
   topbar()
@@ -2914,7 +3062,7 @@ function monthGrid() {
       .map((e) =>
         btn(
           'event:' + e.id,
-          `${statusIcon(e)}<strong>${e.time}</strong> ${esc(e.title)}`,
+          `${statusIcon(e)}${e.fixed?ic("Lock",12):""}<strong>${e.time}</strong> ${esc(e.title)}`,
           'mitem ' + theme(e) + ' ' + e.status,
           e.title + ' · ' + span(e) + ' · ' + priorities[e.priority] + ' · ' + statuses[e.status],
         ),
@@ -2947,7 +3095,7 @@ function eventHtml({ e, lane, group }, base) {
     h = Math.min(1440, end(e) - base) - y
   const w = 100 / group.ends.length,
     height = Math.max(19, (h * row) / 60 - 5)
-  const label = e.title + ', ' + span(e) + '. ' + priorities[e.priority] + ' приоритет. ' + e.place + '. ' + statuses[e.status]
+  const label = (e.fixed?'Время закреплено. ':'') + e.title + (e.partTitle && e.partTitle!==e.title?' · '+e.partTitle:'') + ', ' + span(e) + '. ' + priorities[e.priority] + ' приоритет. ' + e.place + '. ' + statuses[e.status]
   const badge =
     statusIcon(e)
       ? ''
@@ -2962,7 +3110,7 @@ function eventHtml({ e, lane, group }, base) {
       ? `<span class="eventsub tasks">${ic('SquareCheckBig', 13)} ${progress(e)}<i><b style="width:${(100 * count(e)) / e.tasks.length}%"></b></i></span>`
       : `<span class="eventsub">${ic('MapPin', 13)}<span>${esc(e.place)}</span></span>`
   return `<button type="button" class="event ${theme(e)} ${e.status} ${height < 45 ? 'tiny' : ''} ${height < 83 ? 'compact' : ''} ${height > 110 ? 'tall' : ''}" data-id="${e.id}" data-act="event:${e.id}" title="${esc(label)}" aria-label="${esc(label)}" style="top:${(y * row) / 60 + 2.5}px;height:${height}px;left:calc(${w * lane}% + 3px);width:calc(${w}% - 6px)">
-  <span class="eventtitle">${statusIcon(e)}${esc(e.title)}</span><span class="eventtime" title="Потяните за время, чтобы перенести событие">${ic("GripVertical",13)}${span(e)} ${badge}</span>${sub}
+  <span class="eventtitle">${statusIcon(e)}${e.fixed?ic("Lock",12):e.brief?ic("Scissors",12):""}${esc(e.partTitle||e.title)}</span><span class="eventtime" title="Потяните за время, чтобы перенести событие">${ic("GripVertical",13)}${span(e)} ${badge}</span>${sub}
   ${end(e) <= base + 1440 ? '<span class="resize" title="Изменить длительность"></span>' : ''}
   ${view==='week'&&start(e)>=base?'<span class="fill-grip" title="Потяните влево или вправо, чтобы повторить по дням" data-act="spread:'+e.id+'"></span>':''}</button>`
 }
@@ -3010,6 +3158,7 @@ function dayHeading(ds) {
   }).join('')}</div>`
 }
 function currentLine() {
+  if(drag?.scenario)return
   $('.timenow')?.remove()
   $('.now-label')?.remove()
   const n = now(), col = $('.todaycol'), hours = $('.hours')
@@ -3017,8 +3166,8 @@ function currentLine() {
   const y = ((n % 1440) * row) / 60
   for (const tick of $$('span',hours)) tick.hidden = Math.abs(parseFloat(tick.style.top)-y)<19
   $('.timeslots').style.setProperty('--marker',y+'px')
-  hours.insertAdjacentHTML('beforeend',`<time class="now-label" style="top:clamp(11px,${y}px,100% - 11px)">${fmt(n)}</time>`)
-  col.insertAdjacentHTML('beforeend',`<div class="timenow" style="top:${y}px"></div>`)
+  hours.insertAdjacentHTML('beforeend',`<button type="button" class="now-label" data-act="delay" title="А если я задержусь? Потяните время вниз" aria-label="Задержусь · ${fmt(n)}" style="top:clamp(11px,${y}px,100% - 11px)">${fmt(n)}</button>`)
+  col.insertAdjacentHTML('beforeend',`<div class="timenow" style="top:${y}px"><button type="button" class="now-grip" data-act="delay" aria-label="Потянуть линию времени" title="Потяните вниз, чтобы посмотреть изменения"></button></div>`)
 }
 function updateClock() {
   const clock = $('#clock')
@@ -3182,6 +3331,7 @@ function dayStrip() {
   const h = selectedHoliday()
   const label = h ? `<span class="fest-name">${esc(h.title)}</span><span class="fest-date">${short(h.date)}</span>${ticker(h.date)}` : '<span>Праздники</span>'
   return `<div class="daystrip">${btn('section:holidays',ic('Gift',17)+label+ic('ChevronRight',14),'fest-link')}
+    ${planButtons()}
     ${btn('clock',`<i></i><span>Сейчас</span><time id="clock">${fmt(now())}</time>`,'clock-link','К текущему времени · Минск')}</div>`
 }
 function pinHoliday(h) {
@@ -3330,6 +3480,510 @@ function occupies(e) {
   return e.status !== 'cancelled' && e.status !== 'skipped'
 }
 
+
+// Construct a proposal without modifying the calendar. Half-open minute intervals
+// allow an activity to end exactly at the start of the next commitment.
+function makePlan(events, request) {
+  const { mode, from, until, at, split=true, onlyDay=false, id } = request
+  const manual = mode === 'short'
+  const day = dayAt(from)
+  const relevant = events.filter(occupies)
+  const affected = relevant.filter(e=>manual ? e.id===id : start(e)<until && end(e)>from)
+  const blocked = [], changes = [], movable = []
+  const fail = (e, reason) => blocked.push({e,reason})
+  for (const e of affected) {
+    if (e.fixed) fail(e, 'Время закреплено')
+    else if (e.status!=='planned') fail(e,'Отмечено выполненным')
+    else if (manual && (!e.brief || e.prep || start(e)+e.brief<at)) fail(e,'Короткая версия уже недоступна')
+    else movable.push(e)
+  }
+  if (manual && !affected.length) throw Error('Выберите запланированное событие')
+  const result = {mode, from, until, changes, blocked}
+  if (!movable.length) return result
+  const ids = new Set(movable.map(e=>e.id))
+  const taken = relevant.filter(e=>!ids.has(e.id)).map(e=>[start(e),end(e)])
+  if (!manual) taken.push([from,until])
+  const base = stamp(day)
+  const last = Math.min(base + (onlyDay ? 1:7)*1440, stamp('2199-12-31')+1440)
+  const linked = new Map()
+  for (const e of relevant) for (const t of e.tasks) linked.set(t.id, {t,e})
+  // Intersect free time with 08:00–22:00. Book parts immediately so the next
+  // task cannot be proposed for the same opening, including in hidden categories.
+  taken.sort((a,b)=>a[0]-b[0])
+  let space=[]
+  for(let d=base;d<last;d+=1440){
+    let pos=Math.max(d+480,at)
+    const stop=d+1320
+    for(const [a,b] of taken){
+      if(a>=stop || pos>=stop) break
+      if(b<=pos) continue
+      if(a>pos) space.push([pos,a])
+      pos=Math.max(pos,b)
+    }
+    if(pos<stop) space.push([pos,stop])
+  }
+  function reserve(a,b){
+    space=space.flatMap(([l,r])=>a>=r||b<=l?[[l,r]]:[...(l<a?[[l,a]]:[]),...(b<r?[[b,r]]:[])])
+  }
+  function openings(low,high){
+    return space.map(([a,b])=>[Math.max(a,low),Math.min(high,b)]).filter(([a,b])=>b>a)
+  }
+  const weights={high:0,medium:1,low:2}
+  const deadline=e=>{
+    const ref=linked.get(e.prep)
+    return ref?Math.min(start(ref.t),start(ref.e)):Infinity
+  }
+  movable.sort((a,b)=>deadline(a)-deadline(b)||weights[a.priority]-weights[b.priority]||byTime(a,b))
+  for (const e of movable) {
+    // Keep task deadlines, linked preparation and the original series intact.
+    let low=mode==='delay'?until:at
+    if(e.tasks.length){
+      low=Math.max(low,start(e))
+      for(const task of e.tasks) if(!task.done) low=Math.max(low,start(task))
+    }
+    const limit=deadline(e)
+    const free=openings(low,limit)
+    const full=free.find(([a,b])=>a+e.duration<=b)
+    let pair=null
+    if(split && e.brief && !e.prep){
+      if(manual){
+        const dest=openings(end(e),limit).find(([a,b])=>b-a>=e.duration-e.brief)
+        if(dest) pair=[start(e),dest[0]]
+      } else {
+        const first=free.find(([a,b])=>b-a>=e.brief)
+        if(first && (!full||first[0]<full[0])){
+          const second=free.find(([a,b])=>a>=first[1] && b-a>=e.duration-e.brief)
+          if(second && (!full || dayAt(second[0])<=dayAt(full[0]))) pair=[first[0],second[0]]
+        }
+      }
+    }
+    if(pair){
+      const [a,b]=pair
+      reserve(a,a+e.brief)
+      reserve(b,b+e.duration-e.brief)
+      changes.push({e,at:a,rest:b})
+    } else if(!manual && full){
+      reserve(full[0],full[0]+e.duration)
+      changes.push({e,at:full[0]})
+    } else {
+      fail(e,e.prep?'Не хватает времени до срока этапа':manual?'Нет окна для оставшейся части':'Не нашлось свободного окна')
+    }
+  }
+  changes.sort((a,b)=>byTime(a.e,b.e))
+  return result
+}
+function restName(e){
+  return e.restTitle || ('Продолжить · '+e.title).slice(0,255)
+}
+function planBlocks({e,at,rest}){
+  const blocks=[{at,duration:rest==null?e.duration:e.brief,title:rest==null?e.title:e.briefTitle||e.title}]
+  if(rest!=null)blocks.push({at:rest,duration:e.duration-e.brief,title:restName(e)})
+  return blocks
+}
+function savePlan(model, plan){
+  if(plan.blocked.length || !plan.changes.length) throw Error('Сначала проверьте предложенный план')
+  const map=new Map(model.events.map(e=>[e.id,e]))
+  for(const item of plan.changes){
+    const original=item.e, e=map.get(original.id)
+    if(!e || e.fixed || e.status!=='planned' || start(e)!==start(original) || e.duration!==original.duration)
+      throw stale()
+    const [main,rest]=planBlocks(item)
+    e.date=dayAt(main.at)
+    e.time=fmt(main.at)
+    if(!rest) continue
+    e.duration=main.duration
+    e.partTitle=main.title
+    delete e.brief
+    delete e.briefTitle
+    delete e.restTitle
+    // Keep the checklist, notes, series membership and original ID on the first part.
+    model.events.push({
+      id:model.next++,title:rest.title,date:dayAt(rest.at),time:fmt(rest.at),
+      duration:rest.duration,place:e.place,cat:e.cat,priority:e.priority,reminder:e.reminder,
+      tasks:[],status:'planned',note:'Продолжение события «'+e.title+'» · '+when(main.at),
+    })
+  }
+}
+
+
+
+function eventOptions(e) {
+  return `<div class="tf-options">
+    <div class="tf-prefs">
+      <label class="tf-check"><input type="checkbox" id="fixedTime" ${e.fixed?'checked':''}>${ic('Lock',15)}Закрепить время</label>
+      ${e.prep?'':`<label class="tf-check"><input type="checkbox" id="canShorten" ${e.brief?'checked':''}>${ic('Scissors',15)}Короткая версия</label>`}
+    </div>
+    <div id="briefFields" ${e.brief?'':'hidden'}>
+      <div class="fields">
+        ${field('Сократить до, мин',input('briefLength',e.brief||Math.max(1,Math.floor(e.duration/2)),'number','min="1" max="1439" step="1"'))}
+        ${field('Что оставить',input('briefTitle',e.briefTitle||'','text','maxlength="100" placeholder="Например, код"'))}
+      </div>
+      ${field('Что перенести',input('restTitle',e.restTitle||'','text','maxlength="100" placeholder="Например, оформить отчёт"'))}
+      <p class="hint" id="briefHint"></p>
+    </div>
+    <p class="hint" id="fixedHint" ${e.fixed?'':'hidden'}>При перестроении дня это событие останется на месте.</p>
+  </div>`
+}
+function refreshOptions(){
+  const short=$('#canShorten')?.checked
+  const fixed=$('#fixedTime').checked
+  $('#briefFields').hidden=!short
+  $('#fixedHint').hidden=!fixed
+  if(!short)return
+  const brief=+$('#briefLength').value, duration=+$('#duration').value
+  $('#briefHint').textContent=brief>0 && brief<duration && Number.isInteger(brief)
+    ? 'Остаток — '+lengthText(duration-brief).trim()+'. Для него подберём отдельное время.'+(fixed?' Чтобы сократить задачу, снимите замок.':'')
+    : 'Укажите длительность меньше основной.'
+}
+function optionsFor(){
+  const next={fixed:$('#fixedTime').checked}
+  if($('#canShorten')?.checked){
+    next.brief=+$('#briefLength').value
+    next.briefTitle=$('#briefTitle').value.trim()
+    next.restTitle=$('#restTitle').value.trim()
+  } else {
+    next.brief=undefined
+    next.briefTitle=undefined
+    next.restTitle=undefined
+  }
+  return next
+}
+function showFlex(e) {
+  const name = e.fixed ? 'Время закреплено' : 'Закрепить время'
+  const lock=btn('pinTime:'+e.id,ic(e.fixed?'Lock':'Unlock',15)+name,'time-pin'+(e.fixed?' locked':''),e.fixed?'Открепить время':name)
+  const brief=e.brief ? btn('shorten:'+e.id,ic('Scissors',16)+'Сократить до '+lengthText(e.brief).trim(),'time-short') : ''
+  const note=e.partTitle && e.partTitle!==e.title ? `<p class="hint">В этой части — ${esc(e.partTitle)}</p>` : ''
+  return note+(e.status==='planned'?`<div class="flex-actions">${lock}${!e.fixed && !e.prep && e.brief && start(e)+e.brief>=now()?brief:''}</div>`:'')
+}
+function toggleFixed(key){
+  const e=find(key)
+  if(!e)return
+  return commit(d=>{d.events.find(x=>x.id===e.id).fixed=!e.fixed},
+    e.fixed?'Время откреплено':'Время закреплено',()=>detail(e.id),true)
+}
+const planTime = (n, duration) => `${short(dayAt(n))} · ${fmt(n)}–${fmt(n+duration)}${dayAt(n)!==dayAt(n+duration)?' (+1)':''}`
+const planWindow = (from,until) => fmt(from)+' – '+fmt(until)+(dayAt(from)!==dayAt(until)?' (+1)':'')
+function planSummary(plan) {
+  if(plan.blocked.length) return 'Есть препятствия · '+plan.blocked.length
+  if(!plan.changes.length) return 'Время уже свободно'
+  const cuts=plan.changes.filter(x=>x.rest!=null).length
+  return (plan.mode==='short'?'Короткая версия':'Переносов · '+plan.changes.length)+(cuts && plan.mode!=='short'?'  ·  Сокращений · '+cuts:'')
+}
+function planPreview(plan,at) {
+  const {changes,blocked,mode,from,until}=plan
+  const ready=!blocked.length
+  const heading=mode==='short'?planSummary(plan):planWindow(from,until)+' · '+(ready?(changes.length?'можно освободить':'уже свободно'):'есть конфликт')
+  const rows=changes.map(item=>{
+    const e=item.e, blocks=planBlocks(item)
+    return `<article class="proposal ${theme(e)}">
+      <div class="proposal-head"><b>${esc(e.title)}</b>${blocks.length>1?'<span>Две части</span>':''}</div>
+      <div class="was">Было · ${planTime(start(e),e.duration)}</div>
+      ${blocks.map((b,i)=>`<div class="proposed">${ic(i?'Corner':'ArrowUpRight',15)}<span>${blocks.length>1?esc(b.title)+' · ':''}${planTime(b.at,b.duration)}</span></div>`).join('')}
+      ${start(e)<at && mode!=='short'?'<small>Уже началось. Переносится целиком.</small>':''}
+      ${e.series?'<small>Из серии изменится только эта запись.</small>':''}
+      ${e.tasks.length?'<small>Сроки этапов сохранятся.</small>':''}
+    </article>`
+  }).join('')
+  const issues=blocked.map(({e,reason})=>`<div class="plan-blocked">${ic(e.fixed?'Lock':'CircleAlert',16)}<div><b>${esc(e.title)}</b> · ${span(e)}<small>${reason}</small></div></div>`).join('')
+  const next=data.events.filter(e=>e.status==='planned' && start(e)>=until).sort(byTime)[0]
+  const empty=!changes.length && !blocked.length?
+    `<p class="hint">${next?'Следующее событие — «'+esc(next.title)+'», '+when(start(next))+'.':'Переносить ничего не нужно.'}</p>`:''
+  return `<div class="plan-state ${ready?'':'obstructed'}">${ic(ready?'CircleCheck':'CircleAlert',18)}<b>${heading}</b></div>${issues}${empty}${rows}
+    ${!ready?'<p class="hint">Измените интервал или настройки события. Пока есть конфликт, план не сохранится.</p>':''}`
+}
+
+
+
+function planButtons(){
+  return `<div class="change-day">
+    ${btn('delay',ic('Timer',16)+'<span>Задержусь</span>','plan-link','А если я задержусь?')}
+    ${btn('clearTime',ic('Eraser',16)+'<span>Освободить время</span>','plan-link','Освободить время')}
+  </div>`
+}
+function planner(mode='delay',opts={}){
+  if(!data || busy || authBusy) return
+  stopDrawing()
+  const manual=mode==='short', delay=mode==='delay', target=manual?find(opts.id):null
+  if(manual && (!target || target.fixed || !target.brief)) return
+  const owner=data, origin=version
+  const at=now()
+  const d=opts.day || (section==='cal' && date>today()?date:today())
+  let base=stamp(d)
+  if(!opts.from && d===today() && at-base>=1320)base+=1440
+  const from=opts.from??Math.max(base+1020,Math.ceil(at/15)*15)
+  const until=opts.until??Math.min(base+1440,Math.max(base+1320,from+60))
+  const minutes=clamp(opts.minutes||15,5,180)
+  const title=manual?'Сократить задачу':delay?'А если я задержусь?':'Освободить время'
+  const controls=manual?`<div class="manual-info">${ic('Scissors',18)}<div><b>${esc(target.title)}</b><p class="hint">Оставить ${lengthText(target.brief).trim()} и перенести ${lengthText(target.duration-target.brief).trim()}.</p></div></div>`:delay?
+    `<div class="late-panel">
+      <div class="late-head"><span>Задержка</span><output id="delayValue" for="delayTime"></output></div>
+      <input type="range" min="5" max="180" step="5" value="${minutes}" id="delayTime" aria-label="Задержка в минутах">
+      <div class="late-presets">${[15,35,55,90].map(t=>`<button type="button" data-delay="${t}">+${t} мин</button>`).join('')}</div>
+    </div>`:
+    `<div class="fields three free-fields">
+      ${field('Дата',dateInput('freeDay',dayAt(from)))}
+      ${field('С',input('freeFrom',fmt(from),'time','required'))}
+      ${field('До',input('freeUntil',fmt(until),'time','required'))}
+    </div>
+    <div class="draw-options"><button type="button" id="evening">Вечер</button><button type="button" id="friday">В пятницу</button>
+    <button type="button" id="drawTime">${ic('Eraser',15)}Выделить на сетке</button></div>`
+  dialog(title,`<div id="planner">
+    ${controls}
+    <div class="plan-rules">
+      ${manual?'':'<label class="tf-check"><input id="allowBrief" type="checkbox" checked>Короткие версии</label>'}
+      <label class="tf-check"><input type="checkbox" id="onlyDay">В пределах дня</label>
+    </div>
+    <div id="planView" aria-live="polite"></div>
+    <p class="plan-note" id="planNote"></p>
+    <footer>${btn(manual?'event:'+target.id:'close','Отмена','plain')}<span class="grow"></span>
+      <button type="button" id="takePlan" class="primary" disabled>Применить план</button></footer>
+    </div>`,{class:'planner-dialog'})
+  const take=$('#takePlan'), output=$('#planView'), panel=$('#planner')
+  let preview, previousAt
+  function update(){
+    previousAt=now()
+    const time=previousAt
+    preview=null
+    take.disabled=true
+    const onlyDay=$('#onlyDay').checked
+    const split=manual || $('#allowBrief').checked
+    let a,b
+    if(manual){
+      a=start(target)
+      b=end(target)
+    }else if(delay){
+      const offset=+$('#delayTime').value
+      a=time
+      b=time+offset
+      $('#delayValue').textContent='+'+lengthText(offset).trim()+' · до '+fmt(b)
+      $('#delayTime').style.setProperty('--pos',(offset-5)/175*100+'%')
+      for(const button of $$('[data-delay]',panel))button.setAttribute('aria-pressed',String(+button.dataset.delay===offset))
+    }else{
+      const day=$('#freeDay').value, left=$('#freeFrom').value, right=$('#freeUntil').value
+      if(!validDay(day) || !validTime(left) || !validTime(right)){
+        output.innerHTML=warn('Укажите дату, начало и конец интервала.')
+        return
+      }
+      a=stamp(day,left)
+      b=stamp(day,right)+(right==='00:00' && left!=='00:00'?1440:0)
+      if(a>=b || a<time){
+        output.innerHTML=warn(a>=b?'Конец должен быть позже начала. Для конца дня укажите 00:00.':'Выберите время, которое ещё не наступило.')
+        return
+      }
+    }
+    const request={mode,from:a,until:b,at:time,id:target?.id,split,onlyDay}
+    const plan=makePlan(data.events,request)
+    $('#planNote').textContent='Поиск с 08:00 до 22:00 '+(onlyDay?'в выбранный день.':'на 7 дней, включая выбранный.')+
+      (manual?' Исходная длительность сохранится в двух частях.':' Закреплённые встречи не сдвигаются.')
+    output.innerHTML=(delay?delayLimit(plan,request):'')+planPreview(plan,time)
+    const limit=$('#tryLimit')
+    if(limit)limit.onclick=()=>{
+      $('#delayTime').value=limit.dataset.limit
+      update()
+    }
+    preview=plan
+    take.disabled=!!plan.blocked.length || !plan.changes.length
+  }
+  panel.oninput=update
+  if(delay){
+    for(const button of $$('[data-delay]',panel))button.onclick=()=>{
+      $('#delayTime').value=button.dataset.delay
+      update()
+    }
+  }else if(!manual){
+    const evening=()=>{
+      const day=$('#freeDay').value
+      const t=day===today()?Math.ceil((now()%1440)/15)*15:0
+      if(t>=1320)$('#freeDay').value=add(today(),1)
+      $('#freeFrom').value=fmt(t<1320?Math.max(t,1020):1020)
+      $('#freeUntil').value='22:00'
+      update()
+    }
+    $('#friday').onclick=()=>{
+      let n=(4-weekday(today())+7)%7
+      if(!n && now()%1440>=1320)n=7
+      $('#freeDay').value=add(today(),n)
+      evening()
+    }
+    $('#evening').onclick=evening
+    $('#drawTime').onclick=()=>{
+      const day=$('#freeDay').value
+      if(!validDay(day)||day<today()){output.innerHTML=warn('Выберите сегодняшний или будущий день.');return}
+      const minute=validTime($('#freeFrom').value)?min($('#freeFrom').value):1020
+      closeModal()
+      beginDrawing(day,minute)
+    }
+  }
+  take.onclick=async()=>{
+    if(!preview || take.disabled || busy) return
+    if(data!==owner || version!==origin) return messageError(stale().message)
+    if(now()!==previousAt){
+      update()
+      toast('Время изменилось. Ещё раз проверьте план.')
+      return
+    }
+    const plan=preview
+    take.disabled=true
+    const ok=await commit(model=>savePlan(model,plan),'План обновлён',()=>{
+      closeModal()
+      if(section==='cal' && (dayAt(plan.from)!==date || view==='month')){
+        go(dayAt(plan.from),view==='month'?'day':view)
+        const scroll=$('.scroll',page)
+        if(scroll) scroll.scrollTop=Math.max(0,(plan.from%1440)*row/60-55)
+      }
+    },true)
+    if(!ok) take.disabled=false
+  }
+  update()
+}
+
+
+
+// Check the limit against the same scheduler used for saving. Never suggest
+// a start time that would leave the second part unscheduled.
+function delayLimit(plan,request){
+  const at=request.at
+  const rest=data.events.filter(e=>occupies(e) && end(e)>at && start(e)<stamp(dayAt(at))+1320).sort(byTime)
+  const anchor=rest.find(e=>e.fixed && e.status==='planned')
+  if(!anchor || start(anchor)<=at || start(anchor)>at+360)return ''
+  const stop=start(anchor), total=stop-at
+  const lock=`<div class="next-lock">${ic('Lock',14)}<span>${esc(anchor.title)}</span><b>${fmt(stop)}</b></div>`
+  const first=rest.find(e=>e.status==='planned' && !e.fixed && start(e)<stop)
+  if(!first || ![...plan.changes,...plan.blocked].some(o=>o.e.id===first.id))return lock
+  const entry=plan.changes.find(o=>o.e.id===first.id)
+  const block=entry && planBlocks(entry)[0]
+  const fits=block && block.at+block.duration<=stop
+  const left=fits?stop-block.at-block.duration:0
+  const limit=request.split && first.brief?first.brief:first.duration
+  const latest=Math.min(180,5*Math.floor((total-limit)/5))
+  const width=Math.min(total,plan.until-at)
+  const part=fits?block.duration:0
+  const ribbon=`<div class="time-budget" aria-hidden="true"><i style="width:${width/total*100}%"></i>${fits?`<i class="${theme(first)}" style="left:${(block.at-at)/total*100}%;width:${part/total*100}%"></i>`:''}</div>`
+  if(fits){
+    const alone=rest.every(e=>e===first||start(e)>=stop)
+    return lock+(alone?ribbon+`<div class="time-key"><span>Задержка ${width} мин</span><span>Дело ${part} мин</span><span>Запас ${left} мин</span></div>`:'')
+  }
+  if(latest<5 || latest>=plan.until-at)return lock
+  const trial=makePlan(data.events,{...request,until:at+latest})
+  const match=trial.changes.find(o=>o.e.id===first.id)
+  if(!match || trial.blocked.length || match.at+planBlocks(match)[0].duration>stop)return lock
+  const name=match.rest?'Короткая версия':'Вся задача'
+  return lock+`<div class="try-limit">${name} поместится до ${fmt(stop)}, если начать в ${fmt(at+latest)}.<button type="button" class="textbutton" id="tryLimit" data-limit="${latest}">Сократить задержку до ${latest} мин</button></div>`
+}
+
+
+
+let drawing=false
+function stopDrawing(){
+  drawing=false
+  page.classList.remove('select-time')
+  $('#selectionBar')?.remove()
+  const original=$('.daystrip',page)
+  if(original) original.hidden=false
+}
+function beginDrawing(day,minute){
+  go(day,small() || view==='month'?'day':view)
+  const scroll=$('.scroll',page)
+  scroll.scrollTop=Math.max(0,(minute/60-1.25)*row)
+  drawing=true
+  page.classList.add('select-time')
+  $('.daystrip',page).hidden=true
+  page.insertAdjacentHTML('afterbegin',`<div id="selectionBar" class="daystrip">${ic('Eraser',17)}<span>Выделите время на сетке</span>${btn('stopDrawing','Отмена','textbutton')}</div>`)
+}
+function planPointer(ev){
+  const line=ev.target.closest('.now-label,.now-grip')
+  if(!drawing && !ev.shiftKey && !line) return false
+  let col=ev.target.closest('.daycol')
+  if(line && !drawing)col=$('.todaycol',page)
+  if(!col)return false
+  const pause=!!line && !drawing
+  const t=timeY(ev,col)
+  drag={scenario:pause?'delay':'clear',x:ev.clientX,y:ev.clientY,col,t,
+    base:stamp(col.dataset.day),at:now(),pid:ev.pointerId,moved:false}
+  page.setPointerCapture?.(ev.pointerId)
+  ev.preventDefault()
+  if(!pause)drawPlan(drag,ev)
+  return true
+}
+function drawPlan(g,ev){
+  if(g.pid!==ev.pointerId)return
+  const pause=g.scenario==='delay'
+  const dy=ev.clientY-g.y
+  if(Math.abs(dy)>=4)g.moved=true
+  if(pause&&!g.moved)return
+  if(ev.cancelable) ev.preventDefault()
+  let from,until
+  if(pause){
+    from=g.at
+    until=from+clamp(Math.round(dy*60/row/5)*5,5,180)
+  }else{
+    const t=timeY(ev,g.col)
+    from=g.base+Math.min(t,g.t)
+    until=g.base+Math.max(t,g.t)+15
+    // At a grid line stop on the boundary instead of including one extra cell.
+    if(g.moved){
+      const top=g.col.getBoundingClientRect().top
+      const high=(Math.max(g.y,ev.clientY)-top)*60/row
+      const low=(Math.min(g.y,ev.clientY)-top)*60/row
+      from=g.base+clamp(Math.floor((low+2)/15)*15,0,1425)
+      until=Math.max(from+15,g.base+clamp(Math.ceil((high-2)/15)*15,15,1440))
+    }
+    if(from<g.at && until>g.at)from=g.at
+  }
+  if(g.from===from && g.until===until)return
+  g.from=from
+  g.until=until
+  clearPlanGhosts()
+  const valid=from>=g.at
+  const plan=valid?makePlan(data.events,{mode:g.scenario,from,until,at:g.at}):null
+  const bad=!plan || plan.blocked.length
+  const y=(from-g.base)*row/60
+  const h=Math.min(until-from,g.base+1440-from)*row/60
+  g.col.insertAdjacentHTML('beforeend',`<div class="plan-band ${bad?'conflict':''}" style="top:${y}px;height:${h}px"></div>`)
+  if(plan)for(const {e} of plan.blocked){
+    for(const node of $$('.event[data-id="'+e.id+'"]',page))node.classList.add('plan-stays')
+  }
+  if(plan && !bad)for(const item of plan.changes){
+    for(const node of $$('.event[data-id="'+item.e.id+'"]',page))node.classList.add('plan-was')
+    for(const b of planBlocks(item)){
+      const dest=$('.daycol[data-day="'+dayAt(b.at)+'"]',page)
+      if(!dest)continue
+      const top=(b.at%1440)*row/60+2
+      dest.insertAdjacentHTML('beforeend',`<div class="plan-ghost ${theme(item.e)}" style="top:${top}px;height:${Math.max(17,b.duration*row/60-4)}px">${fmt(b.at)} · ${esc(b.title)}</div>`)
+    }
+  }
+  const tip=document.createElement('div')
+  const outcome=!plan?'Выберите будущее время':bad?plan.blocked[0].reason+' · '+plan.blocked[0].e.title:planSummary(plan)
+  const sample=plan?.changes[0]
+  const change=sample && !bad?planBlocks(sample).map(b=>esc(b.title)+' → '+(dayAt(b.at)!==dayAt(from)?short(dayAt(b.at))+' ':'')+fmt(b.at)).join('<br>'):''
+  tip.id='planTip'
+  tip.innerHTML=`<b>${pause?'+'+(until-from)+' мин · до '+fmt(until):planWindow(from,until)}</b><span>${esc(outcome)}</span>${change?'<small>'+change+'</small>':''}`
+  document.body.append(tip)
+  const r=g.col.getBoundingClientRect()
+  tip.style.left=clamp(r.right+8+tip.offsetWidth<=innerWidth?r.right+8:r.left-tip.offsetWidth-8,8,innerWidth-tip.offsetWidth-8)+'px'
+  const cursorTop=small()?ev.clientY-tip.offsetHeight-44:ev.clientY-tip.offsetHeight/2
+  tip.style.top=clamp(cursorTop,8,innerHeight-tip.offsetHeight-8)+'px'
+}
+function clearPlanGhosts(){
+  $$('.plan-band,.plan-ghost,#planTip').forEach(el=>el.remove())
+  $$('.plan-was,.plan-stays',page).forEach(el=>el.classList.remove('plan-was','plan-stays'))
+}
+function endScenario(g,apply){
+  clearPlanGhosts()
+  if(page.hasPointerCapture?.(g.pid))page.releasePointerCapture(g.pid)
+  denyClick=true
+  setTimeout(()=>{denyClick=false},100)
+  if(!apply)return
+  if(g.scenario==='delay'){
+    planner('delay',{minutes:g.until?g.until-g.from:15})
+  }else if(g.from<g.at){
+    toast('Выберите время, которое ещё не наступило.')
+  }else{
+    planner('clear',{from:g.from,until:g.until})
+  }
+}
+
+
 const storagePrefix='timeflow:'+new URL('.',location.href).pathname+':'
 const guestKey=storagePrefix+'calendar.v1'
 const sessionKey=storagePrefix+'session.v1'
@@ -3471,7 +4125,7 @@ async function initCalendars(){
   }
 }
 async function syncCalendar(manual=false){
-  if(!account||syncing||busy||drag||authBusy||(!manual&&(modal.open||document.hidden)))return
+  if(!account||syncing||busy||drag||drawing||authBusy||(!manual&&(modal.open||document.hidden)))return
   const who=account,old=version
   syncing=true
   try {
@@ -3890,6 +4544,11 @@ function handle(act, el) {
   const [a, b, c] = act.split(':')
   if (['holidayEdit','holidayDay','holidayDelete','visitDay','count','clock','localDays'].includes(a)) return holidayAction(a,b,c)
   switch (a) {
+    case 'delay': return planner('delay')
+    case 'clearTime': return planner('clear')
+    case 'stopDrawing': return stopDrawing()
+    case 'shorten': return planner('short',{id:+b})
+    case 'pinTime': return toggleFixed(b)
     case 'menu':
       layout.classList.toggle(innerWidth <= 1050 ? 'open' : 'collapsed')
       break
@@ -4037,6 +4696,7 @@ document.addEventListener('keydown', (e) => {
     closePop()
     layout.classList.remove('open')
     if (drag) finishDrag(false)
+    if (drawing) stopDrawing()
     return
   }
   if (
@@ -4082,6 +4742,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(v, b))
 const timeY = (e, el) =>
   clamp(Math.floor(((e.clientY - el.getBoundingClientRect().top) * 4) / row) * 15, 0, 1425)
 page.addEventListener('pointerdown', (ev) => {
+  if(!ev.button && ev.isPrimary && !modal.open && !busy && planPointer(ev)) return
   const fill=!!ev.target.closest('.fill-grip')
   if (ev.button || (ev.pointerType === 'touch' && !fill && !ev.target.closest('.eventtime,.event.tiny .eventtitle')) || modal.open || busy || !ev.isPrimary) return
   const col = ev.target.closest('.daycol')
@@ -4103,6 +4764,7 @@ page.addEventListener('pointerdown', (ev) => {
   }
 })
 document.addEventListener('pointermove', (ev) => {
+  if(drag?.scenario)return drawPlan(drag,ev)
   if (!drag || (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 6 && !drag.live)) return
   const g = drag,
     e = g.e
@@ -4122,6 +4784,7 @@ document.addEventListener('pointermove', (ev) => {
     else g.target?.classList.add('moving')
   }
   if(g.fill){drawFill(g,col);return}
+  if(e?.fixed) return
   const base = stamp(col.dataset.day),
     t = timeY(ev, col)
   if (!e) {
@@ -4154,12 +4817,17 @@ document.addEventListener('pointermove', (ev) => {
 function finishDrag(apply) {
   const g = drag
   drag = null
+  if(g?.scenario)return endScenario(g,apply)
   if (!g?.live) return
   document.body.classList.remove('dragging','spreading')
   g.target?.classList.remove('moving')
   clearGhosts()
   denyClick = true
   setTimeout(() => (denyClick = false), 80)
+  if(apply && g.e?.fixed && !g.fill){
+    toast('Время закреплено. Снимите замок в карточке.','event:'+g.e.id,'Открыть')
+    return
+  }
   if (!apply || !g.ok) return
   if(g.fill){if(g.to&&g.to!==g.d)spreadEvent(g.e,g.to);return}
   if (!g.e) {
@@ -4169,7 +4837,7 @@ function finishDrag(apply) {
   else if (start(g.e) !== g.n || g.e.duration !== g.len)
     moveEvent(g.e, { ...g.e, date: dayAt(g.n), time: fmt(g.n), duration: g.len })
 }
-document.addEventListener('pointerup', () => finishDrag(true))
+document.addEventListener('pointerup', ev => { if(!drag?.scenario || drag.pid===ev.pointerId)finishDrag(true) })
 document.addEventListener('pointercancel', () => finishDrag(false))
 window.addEventListener('blur', () => finishDrag(false))
 
@@ -4382,6 +5050,7 @@ function editor(e) {
   <div id="quick" hidden></div>
   <div class="fields three">${field('Дата', dateInput('date', e.date))}${field('Начало', input('time', e.time, 'time', 'required'))}${field('Минут', input('duration', e.duration, 'number', 'min="1" max="1440" required'))}</div>
   <div id="timing"></div>
+  ${eventOptions(e)}
   ${field('Место', input('place', e.place, 'text', 'required maxlength="255" placeholder="Аудитория, адрес или онлайн"') + btn('online', 'Онлайн', 'online'), 'place')}
   <div id="mapPreview"></div>
   <div class="fields">${field('Категория', select('category', categories(), e.cat))}${field('Приоритет', select('eventPriority', priorities, e.priority))}</div>
@@ -4433,11 +5102,14 @@ function editor(e) {
     ev.preventDefault()
     clearErrors()
     const next = readEvent()
+    if(next.title!==e.title)delete next.partTitle
     if (!next.title) return errorField('title', 'Введите название')
     if (!validDay(next.date)) return errorField('date', 'Проверьте дату')
     if (!validTime(next.time)) return errorField('time', 'От 00:00 до 23:59')
     if (!Number.isInteger(next.duration) || next.duration < 1 || next.duration > 1440)
       return errorField('duration', 'От 1 до 1440')
+    if (next.brief!=null && (!Number.isInteger(next.brief) || next.brief<=0 || next.brief>=next.duration))
+      return errorField('briefLength','Укажите целое число минут меньше основной длительности')
     if (!next.place) return errorField('place', 'Укажите место или выберите «Онлайн»')
     if (isEdit) {
       moveEvent(e, next, true)
@@ -4492,6 +5164,7 @@ function readEvent() {
   const v = (id) => $('#' + id, modal)?.value
   return {
     ...draft,
+    ...optionsFor(),
     title: v('title').trim(),
     date: v('date'),
     time: v('time'),
@@ -4517,6 +5190,7 @@ function addInline() {
   $('#inline').lastElementChild.scrollIntoView({ block: 'nearest' })
 }
 function previewTiming() {
+  refreshOptions()
   const e = readEvent()
   $('#mapPreview').innerHTML=mapActions(e.place)
   if ($('#freq')) $('#untilwrap').hidden = $('#freq').value === 'none'
@@ -4549,6 +5223,10 @@ function moveEvent(old, next, inForm = false) {
   const reactivated = ['done','skipped'].includes(old.status) && next.status===old.status &&
     start(old)!==start(next) && start(next)>now()
   if (reactivated) next = {...next,status:'planned'}
+  if (next.brief!=null && next.brief>=next.duration) {
+    toast('Сначала уменьшите длительность короткой версии в настройках события.')
+    return
+  }
   const diff = start(next) - start(old),
     pending = next.tasks.filter((t) => !t.done),
     late = pending.filter((t) => start(t) > start(next)),
@@ -4610,6 +5288,7 @@ function detail(id) {
     <h2>${esc(e.title)}</h2>
     <div class="statusline">${statusTag(e)} ${flag(e.priority)} ${priorities[e.priority]} приоритет</div>
     ${resultButtons(e)}
+    ${showFlex(e)}
     ${row('CalendarDays', long(e.date) + ' · ' + span(e))}
     ${row('MapPin', esc(e.place)+mapActions(e.place))}
     ${row('Bell', e.status !== 'planned' ? 'Напоминание отключено' : e.reminder === null ? 'Без напоминания' : reminderText(e.reminder) + ' · ' + when(alarm(e)))}
@@ -4702,6 +5381,7 @@ function slots(task, parent) {
   dialog(
     'Найти время',
     `${task ? `<h3>${esc(task.title)}</h3><p class="hint">Успеть до ${when(before)}</p>` : ''}
+  ${task?'':'<div class="slot-plans">'+planButtons()+'</div>'}
   <form id="slotForm"><div class="fields">${field('Искать с', dateInput('slotDay', d))}${field('Длительность', select('slotLength', { 15: '15 минут', 30: '30 минут', 45: '45 минут', 60: '1 час', 90: '1 ч 30 мин', 120: '2 часа', 180: '3 часа' }, task ? 30 : 60))}</div>
   <div class="fields">${field('Не раньше', input('earliest', '08:00', 'time'))}${field('Не позже', input('latest', '21:00', 'time'))}</div></form>
   <p class="hint">Первые свободные интервалы на 7 дней с учётом всех категорий. Выберите время начала.</p><div id="options"></div>${task ? btn('event:' + parent.id, 'Вернуться к событию', 'textbutton') : ''}`,
@@ -5014,6 +5694,7 @@ function moreActions(a, b, c, el) {
     case 'copy':
       newEvent(e.date, e.time, e.duration, {
         title: e.title,
+        fixed:e.fixed,brief:e.brief,briefTitle:e.briefTitle,restTitle:e.restTitle,
         place: e.place,
         note: e.note,
         cat: e.cat,
